@@ -1,6 +1,6 @@
 {
-  "name": "status-bar-tasks-test-runner",
-  "displayName": "Status Bar Tasks Test Runner",
+  "name": "launch-tasks-test-runner",
+  "displayName": "Launch Tasks Test Runner",
   "version": "0.0.0",
   "publisher": "gvastethecreator",
   "engines": {

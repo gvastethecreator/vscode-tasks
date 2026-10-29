@@ -50,7 +50,7 @@ async function assertRunningCommandFocuses(task) {
     (event) => event.execution.task.name === task.name,
     "Background task end",
   );
-  await vscode.commands.executeCommand("statusBarTasks.run", task);
+  await vscode.commands.executeCommand("launchTasks.run", task);
   const event = await started;
   try {
     await new Promise((resolve) => setTimeout(resolve, 350));
@@ -67,7 +67,7 @@ async function assertRunningCommandFocuses(task) {
       event.execution,
       "The first click must keep its original execution active.",
     );
-    await vscode.commands.executeCommand("statusBarTasks.run", task);
+    await vscode.commands.executeCommand("launchTasks.run", task);
     await new Promise((resolve) => setTimeout(resolve, 350));
     executions = vscode.tasks.taskExecutions.filter(
       (execution) => execution.task.name === task.name,
@@ -92,7 +92,7 @@ async function assertRunningCommandFocuses(task) {
 
 async function run() {
   const extension = vscode.extensions.getExtension(
-    "gvastethecreator.status-bar-tasks",
+    "gvastethecreator.launch-tasks",
   );
   assert.ok(extension, "Development extension was not discovered.");
   await extension.activate();
@@ -100,8 +100,8 @@ async function run() {
 
   assert.equal(vscode.workspace.workspaceFolders?.length, 2);
   const commands = await vscode.commands.getCommands(true);
-  assert.ok(commands.includes("statusBarTasks.select"));
-  assert.ok(commands.includes("statusBarTasks.openPanel"));
+  assert.ok(commands.includes("launchTasks.select"));
+  assert.ok(commands.includes("launchTasks.openPanel"));
 
   const tasks = await vscode.tasks.fetchTasks();
   for (const name of [
@@ -155,7 +155,7 @@ async function run() {
       };
       return picker;
     };
-    try { await withTimeout(vscode.commands.executeCommand("statusBarTasks.select"), "Task menu action", 40000); }
+    try { await withTimeout(vscode.commands.executeCommand("launchTasks.select"), "Task menu action", 40000); }
     finally { vscode.window.createQuickPick = originalCreate; }
   }
   try {
@@ -185,7 +185,7 @@ async function run() {
   assert.ok(vscode.workspace.workspaceFile);
   await assertSchemaHasNoErrors(vscode.workspace.workspaceFile);
 
-  await vscode.commands.executeCommand("statusBarTasks.openPanel");
+  await vscode.commands.executeCommand("launchTasks.openPanel");
   await vscode.commands.executeCommand("workbench.action.closeActiveEditor");
 }
 

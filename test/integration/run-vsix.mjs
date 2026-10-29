@@ -15,7 +15,7 @@ const vsix = requested
   ? path.resolve(root, requested)
   : path.join(
       root,
-      (await readdir(root)).find((name) => /^status-bar-tasks(?:-.*)?\.vsix$/.test(name)) || "",
+      (await readdir(root)).find((name) => /^launch-tasks(?:-.*)?\.vsix$/.test(name)) || "",
     );
 if (!vsix.endsWith(".vsix")) {
   throw new Error("Build the VSIX before running the packaged smoke test.");

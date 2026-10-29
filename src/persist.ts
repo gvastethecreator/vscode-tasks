@@ -31,7 +31,7 @@ export async function updateStatusbarSetting(
   value: unknown,
 ): Promise<void> {
   if (!vscode.workspace.workspaceFile && !vscode.workspace.workspaceFolders?.length) {
-    throw new Error("Open a workspace before changing Status Bar Tasks settings.");
+    throw new Error("Open a workspace before changing Launch Tasks settings.");
   }
   await vscode.workspace
     .getConfiguration("tasks.statusbar")
@@ -39,11 +39,11 @@ export async function updateStatusbarSetting(
 }
 
 export async function resetStatusbarSettings(): Promise<void> {
-  await changeSettings("tasks.statusbar", "Status Bar Tasks", SETTING_KEYS, "inherit", false);
+  await changeSettings("tasks.statusbar", "Launch Tasks", SETTING_KEYS, "inherit", false);
 }
 
 export async function setDefaultStatusbarSettings(): Promise<void> {
-  await changeSettings("tasks.statusbar", "Status Bar Tasks", SETTING_KEYS, "defaults", false);
+  await changeSettings("tasks.statusbar", "Launch Tasks", SETTING_KEYS, "defaults", false);
 }
 
 function parseIdentity(key: string) {

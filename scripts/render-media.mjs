@@ -5,7 +5,7 @@ import sharp from "sharp";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const media = path.join(root, "media");
 
-await sharp(path.join(media, "source", "status-bar-tasks-approved.png"))
+await sharp(path.join(media, "source", "launch-tasks-approved.png"))
   .ensureAlpha()
   .resize(256, 256, {
     fit: "contain",

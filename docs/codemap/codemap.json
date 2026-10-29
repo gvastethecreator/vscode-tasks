@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-10-26T07:41:56Z",
-  "generated_from_commit": "f7b3c07872819981bfb1b9108f8beed7dc961bb3",
+  "generated_at": "2026-10-29T20:08:36Z",
+  "generated_from_commit": "14d18999bd62811efe273a40707ca6b318ef2b00",
   "scope": [
     "."
   ],
   "analysis": {
     "version": "syntax-1",
-    "digest": "aac5588c813568478eb34b9cb090e19685ad183efe6d8b3496f261834a7c0f44"
+    "digest": "ae6d608d107619ec3efae990b53b43e523c90e8f5d2c3e86ab86c9e8ec95d260"
   },
   "inventory": {
     "policy": {
@@ -61,22 +61,22 @@
         "path": "package.json",
         "origin": "tracked",
         "state": "present",
-        "digest": "d3670de1dcb4d8fa2075fad78b79e458ac5b82f047992b19a232566154c76600",
-        "size": 7298
+        "digest": "e202e459321e6f6aa0947e718c5c1075c49206375084ecedbbd700c582d0db3e",
+        "size": 6982
       },
       {
         "path": "scripts/check-media.mjs",
         "origin": "tracked",
         "state": "present",
-        "digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
-        "size": 2274
+        "digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
+        "size": 2235
       },
       {
         "path": "scripts/inspect-vsix.mjs",
         "origin": "tracked",
         "state": "present",
-        "digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
-        "size": 5143
+        "digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
+        "size": 5019
       },
       {
         "path": "scripts/performance.mjs",
@@ -96,8 +96,8 @@
         "path": "scripts/render-media.mjs",
         "origin": "tracked",
         "state": "present",
-        "digest": "bf7f5955983c9c3d5a57d22635175d3749238bd2bba5de50e852eca14575fe02",
-        "size": 510
+        "digest": "a0ff7d12cc7edac3810621b316d9e03fadecff51590a65f8dd02397ea2cf9e25",
+        "size": 499
       },
       {
         "path": "src/attributes.test.ts",
@@ -145,8 +145,8 @@
         "path": "src/extension.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
-        "size": 10034
+        "digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
+        "size": 10028
       },
       {
         "path": "src/fileGlob.test.ts",
@@ -180,8 +180,8 @@
         "path": "src/log.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "b8abe0c19ba127e77619d41f1f01859820f55a1114188f9d486500b78ba567a0",
-        "size": 337
+        "digest": "36fc6ffdaf9a4d49684b92e9e0133f55a13588e9afec8cc06d4f73a5e94a963f",
+        "size": 333
       },
       {
         "path": "src/match.test.ts",
@@ -236,8 +236,8 @@
         "path": "src/panel.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
-        "size": 6393
+        "digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
+        "size": 6378
       },
       {
         "path": "src/panelState.test.ts",
@@ -264,8 +264,8 @@
         "path": "src/persist.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
-        "size": 3655
+        "digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
+        "size": 3643
       },
       {
         "path": "src/persistJson.ts",
@@ -278,8 +278,8 @@
         "path": "src/recentTasks.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
-        "size": 1515
+        "digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
+        "size": 1512
       },
       {
         "path": "src/refreshCoordinator.test.ts",
@@ -334,15 +334,15 @@
         "path": "src/statusBar.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
-        "size": 11384
+        "digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
+        "size": 11012
       },
       {
         "path": "src/taskActions.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "3ea6ae0b1140b21c4c371b74f1648cfcc8fb50c7f02ecfcd7a093576ffd64063",
-        "size": 8489
+        "digest": "5d1f3516f32c99903fb3ecc1f9752b2f2e007c58a33b34769069cbbd876f5664",
+        "size": 8303
       },
       {
         "path": "src/taskIdentity.test.ts",
@@ -390,15 +390,15 @@
         "path": "test-workspace/package.json",
         "origin": "tracked",
         "state": "present",
-        "digest": "d2359365b007b6579e7ab92ae2b5f75a58bcfd5febc971204da63451921e7c84",
-        "size": 185
+        "digest": "058a1c5d8721334419d2198b568c3e521c58580e9272fce01f9f759c13777488",
+        "size": 181
       },
       {
         "path": "test/integration/run-vsix.mjs",
         "origin": "tracked",
         "state": "present",
-        "digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
-        "size": 2358
+        "digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
+        "size": 2354
       },
       {
         "path": "test/integration/run.mjs",
@@ -411,8 +411,8 @@
         "path": "test/integration/suite/index.cjs",
         "origin": "tracked",
         "state": "present",
-        "digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
-        "size": 6902
+        "digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
+        "size": 6880
       },
       {
         "path": "test/runner/extension.cjs",
@@ -425,8 +425,8 @@
         "path": "test/runner/package.json",
         "origin": "tracked",
         "state": "present",
-        "digest": "f7f150fb21a1a55d03285c26f89d12e902478d7e109cf6e876c4fa6ca13a15a7",
-        "size": 262
+        "digest": "33f93d640b2eb667d838d8bd30ade62cd6d1c865377efecef1080a2e508b1884",
+        "size": 243
       },
       {
         "path": "tsconfig.json",
@@ -436,7 +436,7 @@
         "size": 375
       }
     ],
-    "digest": "6c5c28460a54e44a180d4bfd8e6abf3291d2dcf43f97387af2cc40407bd78871"
+    "digest": "58f9b74288afdfc805a75719a4128c26b1871e4c3c5c95f11f0660f81a59a51d"
   },
   "coverage": {
     "discovered_files": 89,
@@ -771,7 +771,7 @@
         "reason": "not-source"
       },
       {
-        "path": "media/source/status-bar-tasks-approved.png",
+        "path": "media/source/launch-tasks-approved.png",
         "reason": "not-source"
       },
       {
@@ -2709,7 +2709,7 @@
             "start_line": 6,
             "end_line": 10,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:@vscode/test-electron"
           }
@@ -2737,7 +2737,7 @@
             "start_line": 28,
             "end_line": 28,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:@vscode/test-electron",
             "target_symbol": "downloadAndUnzipVSCode"
@@ -2752,7 +2752,7 @@
             "start_line": 29,
             "end_line": 32,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:@vscode/test-electron",
             "target_symbol": "resolveCliArgsFromVSCodeExecutablePath"
@@ -2767,7 +2767,7 @@
             "start_line": 70,
             "end_line": 76,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:@vscode/test-electron",
             "target_symbol": "runTests"
@@ -2801,7 +2801,7 @@
             "start_line": 6,
             "end_line": 10,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:@vscode/test-electron"
           },
@@ -2821,7 +2821,7 @@
             "start_line": 28,
             "end_line": 28,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:@vscode/test-electron",
             "target_symbol": "downloadAndUnzipVSCode"
@@ -3189,7 +3189,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "import",
             "resolved_target": "external:javascript:node:assert"
           }
@@ -3203,7 +3203,7 @@
             "start_line": 35,
             "end_line": 39,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "deepEqual"
@@ -3218,7 +3218,7 @@
             "start_line": 60,
             "end_line": 64,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "equal"
@@ -3233,7 +3233,7 @@
             "start_line": 65,
             "end_line": 69,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "equal"
@@ -3248,7 +3248,7 @@
             "start_line": 75,
             "end_line": 79,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "equal"
@@ -3263,7 +3263,7 @@
             "start_line": 80,
             "end_line": 84,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "equal"
@@ -3278,7 +3278,7 @@
             "start_line": 97,
             "end_line": 97,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3293,7 +3293,7 @@
             "start_line": 99,
             "end_line": 99,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "equal"
@@ -3308,7 +3308,7 @@
             "start_line": 101,
             "end_line": 101,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "equal"
@@ -3319,11 +3319,11 @@
           "type": "calls",
           "location": {
             "path": "test/integration/suite/index.cjs",
-            "symbol": "assert.ok(commands.includes(\"statusBarTasks.select\"))",
+            "symbol": "assert.ok(commands.includes(\"launchTasks.select\"))",
             "start_line": 103,
             "end_line": 103,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3334,11 +3334,11 @@
           "type": "calls",
           "location": {
             "path": "test/integration/suite/index.cjs",
-            "symbol": "assert.ok(commands.includes(\"statusBarTasks.openPanel\"))",
+            "symbol": "assert.ok(commands.includes(\"launchTasks.openPanel\"))",
             "start_line": 104,
             "end_line": 104,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3353,7 +3353,7 @@
             "start_line": 114,
             "end_line": 114,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3368,7 +3368,7 @@
             "start_line": 116,
             "end_line": 116,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3383,7 +3383,7 @@
             "start_line": 117,
             "end_line": 117,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3398,7 +3398,7 @@
             "start_line": 120,
             "end_line": 120,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3413,7 +3413,7 @@
             "start_line": 136,
             "end_line": 136,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3428,7 +3428,7 @@
             "start_line": 151,
             "end_line": 151,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3443,7 +3443,7 @@
             "start_line": 166,
             "end_line": 166,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3458,7 +3458,7 @@
             "start_line": 167,
             "end_line": 167,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "equal"
@@ -3473,7 +3473,7 @@
             "start_line": 181,
             "end_line": 181,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3488,7 +3488,7 @@
             "start_line": 185,
             "end_line": 185,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "ok"
@@ -3507,7 +3507,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "import",
             "resolved_target": "external:javascript:node:assert"
           },
@@ -3517,7 +3517,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "import",
             "resolved_target": "external:javascript:node:assert"
           },
@@ -3658,7 +3658,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:child_process"
           }
@@ -3672,7 +3672,7 @@
             "start_line": 33,
             "end_line": 50,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:node:child_process",
             "target_symbol": "spawnSync"
@@ -3701,7 +3701,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:child_process"
           },
@@ -3774,7 +3774,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "import",
             "resolved_target": "external:javascript:node:crypto"
           },
@@ -3784,7 +3784,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "import",
             "resolved_target": "external:javascript:node:crypto"
           }
@@ -3871,7 +3871,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:fs"
           }
@@ -3914,7 +3914,7 @@
             "start_line": 18,
             "end_line": 18,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "readdir"
@@ -3929,7 +3929,7 @@
             "start_line": 24,
             "end_line": 24,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "mkdtemp"
@@ -3944,7 +3944,7 @@
             "start_line": 79,
             "end_line": 84,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "rm"
@@ -3993,7 +3993,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "import",
             "resolved_target": "external:javascript:node:fs"
           },
@@ -4003,7 +4003,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "import",
             "resolved_target": "external:javascript:node:fs"
           },
@@ -4105,7 +4105,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:os"
           }
@@ -4147,7 +4147,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:os"
           },
@@ -4204,7 +4204,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           }
@@ -4246,7 +4246,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           },
@@ -4256,7 +4256,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           }
@@ -5664,7 +5664,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:url"
           }
@@ -5692,7 +5692,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:node:url",
             "target_symbol": "fileURLToPath"
@@ -5726,7 +5726,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "import",
             "resolved_target": "external:javascript:node:url"
           },
@@ -5736,7 +5736,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "import",
             "resolved_target": "external:javascript:node:url"
           },
@@ -5746,7 +5746,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "bf7f5955983c9c3d5a57d22635175d3749238bd2bba5de50e852eca14575fe02",
+            "source_digest": "a0ff7d12cc7edac3810621b316d9e03fadecff51590a65f8dd02397ea2cf9e25",
             "kind": "import",
             "resolved_target": "external:javascript:node:url"
           }
@@ -5828,7 +5828,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "import",
             "resolved_target": "external:javascript:sharp"
           },
@@ -5838,7 +5838,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "bf7f5955983c9c3d5a57d22635175d3749238bd2bba5de50e852eca14575fe02",
+            "source_digest": "a0ff7d12cc7edac3810621b316d9e03fadecff51590a65f8dd02397ea2cf9e25",
             "kind": "import",
             "resolved_target": "external:javascript:sharp"
           },
@@ -5848,7 +5848,7 @@
             "start_line": 10,
             "end_line": 10,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "call",
             "resolved_target": "external:javascript:sharp",
             "target_symbol": "default"
@@ -5900,7 +5900,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           }
@@ -5918,7 +5918,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           },
@@ -5938,7 +5938,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "b8abe0c19ba127e77619d41f1f01859820f55a1114188f9d486500b78ba567a0",
+            "source_digest": "36fc6ffdaf9a4d49684b92e9e0133f55a13588e9afec8cc06d4f73a5e94a963f",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           }
@@ -6020,7 +6020,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "import",
             "resolved_target": "external:javascript:yauzl"
           }
@@ -6087,7 +6087,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "json-manifest",
-            "source_digest": "d3670de1dcb4d8fa2075fad78b79e458ac5b82f047992b19a232566154c76600",
+            "source_digest": "e202e459321e6f6aa0947e718c5c1075c49206375084ecedbbd700c582d0db3e",
             "kind": "file"
           }
         ]
@@ -6124,7 +6124,7 @@
             "start_line": 7,
             "end_line": 7,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "definition"
           },
           {
@@ -6133,7 +6133,7 @@
             "start_line": 8,
             "end_line": 8,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "definition"
           },
           {
@@ -6142,7 +6142,7 @@
             "start_line": 9,
             "end_line": 9,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "definition"
           }
         ]
@@ -6223,7 +6223,7 @@
             "start_line": 7,
             "end_line": 7,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "definition"
           },
           {
@@ -6232,7 +6232,7 @@
             "start_line": 8,
             "end_line": 8,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "definition"
           },
           {
@@ -6241,7 +6241,7 @@
             "start_line": 9,
             "end_line": 9,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "definition"
           }
         ]
@@ -6495,7 +6495,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "bf7f5955983c9c3d5a57d22635175d3749238bd2bba5de50e852eca14575fe02",
+            "source_digest": "a0ff7d12cc7edac3810621b316d9e03fadecff51590a65f8dd02397ea2cf9e25",
             "kind": "definition"
           },
           {
@@ -6504,7 +6504,7 @@
             "start_line": 6,
             "end_line": 6,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "bf7f5955983c9c3d5a57d22635175d3749238bd2bba5de50e852eca14575fe02",
+            "source_digest": "a0ff7d12cc7edac3810621b316d9e03fadecff51590a65f8dd02397ea2cf9e25",
             "kind": "definition"
           }
         ]
@@ -7756,7 +7756,7 @@
             "start_line": 47,
             "end_line": 47,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "definition"
           },
           {
@@ -7765,7 +7765,7 @@
             "start_line": 48,
             "end_line": 48,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "definition"
           },
           {
@@ -7774,7 +7774,7 @@
             "start_line": 49,
             "end_line": 49,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "definition"
           }
         ]
@@ -8535,7 +8535,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "b8abe0c19ba127e77619d41f1f01859820f55a1114188f9d486500b78ba567a0",
+            "source_digest": "36fc6ffdaf9a4d49684b92e9e0133f55a13588e9afec8cc06d4f73a5e94a963f",
             "kind": "definition"
           },
           {
@@ -8544,7 +8544,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "b8abe0c19ba127e77619d41f1f01859820f55a1114188f9d486500b78ba567a0",
+            "source_digest": "36fc6ffdaf9a4d49684b92e9e0133f55a13588e9afec8cc06d4f73a5e94a963f",
             "kind": "definition"
           },
           {
@@ -8553,7 +8553,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "b8abe0c19ba127e77619d41f1f01859820f55a1114188f9d486500b78ba567a0",
+            "source_digest": "36fc6ffdaf9a4d49684b92e9e0133f55a13588e9afec8cc06d4f73a5e94a963f",
             "kind": "definition"
           }
         ]
@@ -9776,7 +9776,7 @@
             "start_line": 7,
             "end_line": 7,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "definition"
           },
           {
@@ -9785,7 +9785,7 @@
             "start_line": 9,
             "end_line": 9,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "definition"
           },
           {
@@ -9794,7 +9794,7 @@
             "start_line": 45,
             "end_line": 45,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "definition"
           }
         ]
@@ -10464,7 +10464,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
+            "source_digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
             "kind": "definition"
           },
           {
@@ -10473,7 +10473,7 @@
             "start_line": 25,
             "end_line": 25,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
+            "source_digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
             "kind": "definition"
           },
           {
@@ -10482,7 +10482,7 @@
             "start_line": 29,
             "end_line": 29,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
+            "source_digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
             "kind": "definition"
           }
         ]
@@ -10616,7 +10616,7 @@
             "start_line": 6,
             "end_line": 6,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "definition"
           },
           {
@@ -10625,7 +10625,7 @@
             "start_line": 8,
             "end_line": 8,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "definition"
           },
           {
@@ -10634,7 +10634,7 @@
             "start_line": 14,
             "end_line": 14,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "definition"
           }
         ]
@@ -11328,7 +11328,7 @@
             "start_line": 24,
             "end_line": 24,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "definition"
           },
           {
@@ -11337,7 +11337,7 @@
             "start_line": 25,
             "end_line": 25,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "definition"
           },
           {
@@ -11346,7 +11346,7 @@
             "start_line": 26,
             "end_line": 26,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "definition"
           }
         ]
@@ -11486,7 +11486,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3ea6ae0b1140b21c4c371b74f1648cfcc8fb50c7f02ecfcd7a093576ffd64063",
+            "source_digest": "5d1f3516f32c99903fb3ecc1f9752b2f2e007c58a33b34769069cbbd876f5664",
             "kind": "definition"
           },
           {
@@ -11495,7 +11495,7 @@
             "start_line": 6,
             "end_line": 6,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3ea6ae0b1140b21c4c371b74f1648cfcc8fb50c7f02ecfcd7a093576ffd64063",
+            "source_digest": "5d1f3516f32c99903fb3ecc1f9752b2f2e007c58a33b34769069cbbd876f5664",
             "kind": "definition"
           },
           {
@@ -11504,7 +11504,7 @@
             "start_line": 7,
             "end_line": 7,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3ea6ae0b1140b21c4c371b74f1648cfcc8fb50c7f02ecfcd7a093576ffd64063",
+            "source_digest": "5d1f3516f32c99903fb3ecc1f9752b2f2e007c58a33b34769069cbbd876f5664",
             "kind": "definition"
           }
         ]
@@ -12445,7 +12445,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "json-manifest",
-            "source_digest": "d2359365b007b6579e7ab92ae2b5f75a58bcfd5febc971204da63451921e7c84",
+            "source_digest": "058a1c5d8721334419d2198b568c3e521c58580e9272fce01f9f759c13777488",
             "kind": "file"
           }
         ]
@@ -12486,7 +12486,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "definition"
           },
           {
@@ -12495,7 +12495,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "definition"
           },
           {
@@ -12504,7 +12504,7 @@
             "start_line": 14,
             "end_line": 14,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "definition"
           }
         ]
@@ -12686,7 +12686,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "definition"
           },
           {
@@ -12695,7 +12695,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "definition"
           },
           {
@@ -12704,7 +12704,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "definition"
           }
         ]
@@ -12786,7 +12786,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "json-manifest",
-            "source_digest": "f7f150fb21a1a55d03285c26f89d12e902478d7e109cf6e876c4fa6ca13a15a7",
+            "source_digest": "33f93d640b2eb667d838d8bd30ade62cd6d1c865377efecef1080a2e508b1884",
             "kind": "file"
           }
         ]
@@ -12943,7 +12943,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "import",
             "resolved_target": "external:javascript:node:assert"
           }
@@ -12966,7 +12966,7 @@
             "start_line": 18,
             "end_line": 18,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "readFile"
@@ -12990,7 +12990,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "import",
             "resolved_target": "external:javascript:node:fs"
           }
@@ -13013,7 +13013,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           }
@@ -13036,7 +13036,7 @@
             "start_line": 7,
             "end_line": 7,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "call",
             "resolved_target": "external:javascript:node:url",
             "target_symbol": "fileURLToPath"
@@ -13060,7 +13060,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "import",
             "resolved_target": "external:javascript:node:url"
           }
@@ -13083,7 +13083,7 @@
             "start_line": 10,
             "end_line": 10,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "call",
             "resolved_target": "external:javascript:sharp",
             "target_symbol": "default"
@@ -13094,7 +13094,7 @@
             "start_line": 27,
             "end_line": 27,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "call",
             "resolved_target": "external:javascript:sharp",
             "target_symbol": "default"
@@ -13118,7 +13118,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ea786ced391f054c20a629143dacb6c0fadd50525c95b4cbf03a7b17116e9022",
+            "source_digest": "2ffd38c4726d6cd8e37000e82307d345ea00cfd430bb858f6fed13a10a23d6a6",
             "kind": "import",
             "resolved_target": "external:javascript:sharp"
           }
@@ -13141,7 +13141,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "import",
             "resolved_target": "external:javascript:node:assert"
           }
@@ -13164,7 +13164,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "readdir"
@@ -13175,7 +13175,7 @@
             "start_line": 16,
             "end_line": 16,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "stat"
@@ -13186,7 +13186,7 @@
             "start_line": 45,
             "end_line": 45,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "readFile"
@@ -13210,7 +13210,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "import",
             "resolved_target": "external:javascript:node:fs"
           }
@@ -13233,7 +13233,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           }
@@ -13256,7 +13256,7 @@
             "start_line": 7,
             "end_line": 7,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "call",
             "resolved_target": "external:javascript:node:url",
             "target_symbol": "fileURLToPath"
@@ -13280,7 +13280,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "import",
             "resolved_target": "external:javascript:node:url"
           }
@@ -13303,7 +13303,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "ecd15d41aec632666881a2901902d9ad1a78aea68be2a24319ac2c38c0811f85",
+            "source_digest": "e73b8605ac516ca1b318982944045039cc3b070804dd179d40b9693dc8e8b203",
             "kind": "import",
             "resolved_target": "external:javascript:yauzl"
           }
@@ -13673,7 +13673,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "bf7f5955983c9c3d5a57d22635175d3749238bd2bba5de50e852eca14575fe02",
+            "source_digest": "a0ff7d12cc7edac3810621b316d9e03fadecff51590a65f8dd02397ea2cf9e25",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           }
@@ -13696,7 +13696,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "bf7f5955983c9c3d5a57d22635175d3749238bd2bba5de50e852eca14575fe02",
+            "source_digest": "a0ff7d12cc7edac3810621b316d9e03fadecff51590a65f8dd02397ea2cf9e25",
             "kind": "call",
             "resolved_target": "external:javascript:node:url",
             "target_symbol": "fileURLToPath"
@@ -13720,7 +13720,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "bf7f5955983c9c3d5a57d22635175d3749238bd2bba5de50e852eca14575fe02",
+            "source_digest": "a0ff7d12cc7edac3810621b316d9e03fadecff51590a65f8dd02397ea2cf9e25",
             "kind": "import",
             "resolved_target": "external:javascript:node:url"
           }
@@ -13739,11 +13739,11 @@
         "locations": [
           {
             "path": "scripts/render-media.mjs",
-            "symbol": "sharp(path.join(media, \"source\", \"status-bar-tasks-approved.png\"))",
+            "symbol": "sharp(path.join(media, \"source\", \"launch-tasks-approved.png\"))",
             "start_line": 8,
             "end_line": 8,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "bf7f5955983c9c3d5a57d22635175d3749238bd2bba5de50e852eca14575fe02",
+            "source_digest": "a0ff7d12cc7edac3810621b316d9e03fadecff51590a65f8dd02397ea2cf9e25",
             "kind": "call",
             "resolved_target": "external:javascript:sharp",
             "target_symbol": "default"
@@ -13767,7 +13767,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "bf7f5955983c9c3d5a57d22635175d3749238bd2bba5de50e852eca14575fe02",
+            "source_digest": "a0ff7d12cc7edac3810621b316d9e03fadecff51590a65f8dd02397ea2cf9e25",
             "kind": "import",
             "resolved_target": "external:javascript:sharp"
           }
@@ -14494,7 +14494,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           }
@@ -14517,7 +14517,7 @@
             "start_line": 121,
             "end_line": 121,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/emoji.ts",
             "target_symbol": "splitLabelEmoji"
@@ -14528,7 +14528,7 @@
             "start_line": 122,
             "end_line": 122,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/emoji.ts",
             "target_symbol": "joinLabelEmoji"
@@ -14539,7 +14539,7 @@
             "start_line": 128,
             "end_line": 128,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/emoji.ts",
             "target_symbol": "joinLabelEmoji"
@@ -14563,7 +14563,7 @@
             "start_line": 11,
             "end_line": 11,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/emoji.ts"
           }
@@ -14586,7 +14586,7 @@
             "start_line": 60,
             "end_line": 60,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/load.ts",
             "target_symbol": "rememberSnapshot"
@@ -14597,7 +14597,7 @@
             "start_line": 84,
             "end_line": 84,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/load.ts",
             "target_symbol": "panelState"
@@ -14608,7 +14608,7 @@
             "start_line": 120,
             "end_line": 120,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/load.ts",
             "target_symbol": "panelState"
@@ -14632,7 +14632,7 @@
             "start_line": 2,
             "end_line": 10,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/load.ts"
           }
@@ -14655,7 +14655,7 @@
             "start_line": 67,
             "end_line": 67,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/log.ts",
             "target_symbol": "log"
@@ -14666,7 +14666,7 @@
             "start_line": 153,
             "end_line": 153,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/log.ts",
             "target_symbol": "log"
@@ -14677,7 +14677,7 @@
             "start_line": 162,
             "end_line": 162,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/log.ts",
             "target_symbol": "log"
@@ -14701,7 +14701,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/log.ts"
           }
@@ -14724,7 +14724,7 @@
             "start_line": 237,
             "end_line": 237,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/match.ts",
             "target_symbol": "sameTask"
@@ -14748,7 +14748,7 @@
             "start_line": 30,
             "end_line": 30,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/match.ts"
           }
@@ -14771,7 +14771,7 @@
             "start_line": 20,
             "end_line": 20,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/overflowButton.ts"
           }
@@ -14794,7 +14794,7 @@
             "start_line": 62,
             "end_line": 62,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/panel.ts",
             "target_symbol": "postPanelState"
@@ -14805,7 +14805,7 @@
             "start_line": 84,
             "end_line": 84,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/panel.ts",
             "target_symbol": "postPanelState"
@@ -14816,7 +14816,7 @@
             "start_line": 225,
             "end_line": 225,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/panel.ts",
             "target_symbol": "openSettingsPanel"
@@ -14840,7 +14840,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/panel.ts"
           }
@@ -14863,7 +14863,7 @@
             "start_line": 160,
             "end_line": 160,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/panelState.ts",
             "target_symbol": "parsePanelMessage"
@@ -14874,7 +14874,7 @@
             "start_line": 165,
             "end_line": 165,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/panelState.ts",
             "target_symbol": "isPanelMessageForKnownTask"
@@ -14898,7 +14898,7 @@
             "start_line": 14,
             "end_line": 19,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/panelState.ts"
           }
@@ -14921,7 +14921,7 @@
             "start_line": 87,
             "end_line": 87,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/persist.ts",
             "target_symbol": "updateStatusbarSetting"
@@ -14932,7 +14932,7 @@
             "start_line": 90,
             "end_line": 90,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/persist.ts",
             "target_symbol": "updateStatusbarSetting"
@@ -14943,7 +14943,7 @@
             "start_line": 93,
             "end_line": 93,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/persist.ts",
             "target_symbol": "updateStatusbarSetting"
@@ -14967,7 +14967,7 @@
             "start_line": 21,
             "end_line": 27,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/persist.ts"
           }
@@ -14990,7 +14990,7 @@
             "start_line": 29,
             "end_line": 29,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/recentTasks.ts"
           }
@@ -15013,7 +15013,7 @@
             "start_line": 28,
             "end_line": 28,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/refreshCoordinator.ts"
           }
@@ -15036,7 +15036,7 @@
             "start_line": 61,
             "end_line": 61,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/statusBar.ts",
             "target_symbol": "syncStatusBar"
@@ -15047,7 +15047,7 @@
             "start_line": 213,
             "end_line": 213,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/statusBar.ts",
             "target_symbol": "showTaskMenu"
@@ -15058,7 +15058,7 @@
             "start_line": 260,
             "end_line": 264,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/statusBar.ts",
             "target_symbol": "applyRunningState"
@@ -15082,7 +15082,7 @@
             "start_line": 37,
             "end_line": 45,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/statusBar.ts"
           }
@@ -15105,7 +15105,7 @@
             "start_line": 207,
             "end_line": 207,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/taskActions.ts",
             "target_symbol": "runOrFocusTask"
@@ -15116,7 +15116,7 @@
             "start_line": 217,
             "end_line": 217,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/taskActions.ts",
             "target_symbol": "runOrFocusTask"
@@ -15127,7 +15127,7 @@
             "start_line": 219,
             "end_line": 219,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "call",
             "resolved_target": "src/taskActions.ts",
             "target_symbol": "controlExecution"
@@ -15151,7 +15151,7 @@
             "start_line": 31,
             "end_line": 36,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3db3d001659bea354344f2c84b43cb3becd9a314139d3b9969aebe7abb350dc0",
+            "source_digest": "d3d6a8372bdc143a34fd859204130d20b8388a598c1fa662a69a0c586a57adfa",
             "kind": "import",
             "resolved_target": "src/taskActions.ts"
           }
@@ -16019,7 +16019,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "b8abe0c19ba127e77619d41f1f01859820f55a1114188f9d486500b78ba567a0",
+            "source_digest": "36fc6ffdaf9a4d49684b92e9e0133f55a13588e9afec8cc06d4f73a5e94a963f",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           }
@@ -16686,7 +16686,7 @@
             "start_line": 50,
             "end_line": 50,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "call",
             "resolved_target": "external:javascript:node:crypto",
             "target_symbol": "randomBytes"
@@ -16710,7 +16710,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "import",
             "resolved_target": "external:javascript:node:crypto"
           }
@@ -16733,7 +16733,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           }
@@ -16756,7 +16756,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "import",
             "resolved_target": "src/codicons.ts"
           }
@@ -16779,7 +16779,7 @@
             "start_line": 147,
             "end_line": 147,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "call",
             "resolved_target": "src/menuIconSvg.ts",
             "target_symbol": "menuIconMarkup"
@@ -16803,7 +16803,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "import",
             "resolved_target": "src/menuIconSvg.ts"
           }
@@ -16826,7 +16826,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "2d4a4e07cad59739f9483e2961a6b317dd15a6de86b3e7bb4e57cc551705d2b9",
+            "source_digest": "f9bfe422e159c8cf3bbba2cc4aec71fce313cba285c1b128dae1f6450d45124a",
             "kind": "import",
             "resolved_target": "src/panelState.ts"
           }
@@ -17369,7 +17369,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
+            "source_digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           }
@@ -17392,7 +17392,7 @@
             "start_line": 4,
             "end_line": 10,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
+            "source_digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
             "kind": "import",
             "resolved_target": "src/persistJson.ts"
           }
@@ -17411,22 +17411,22 @@
         "locations": [
           {
             "path": "src/persist.ts",
-            "symbol": "changeSettings(\"tasks.statusbar\", \"Status Bar Tasks\", SETTING_KEYS, \"inherit\", false)",
+            "symbol": "changeSettings(\"tasks.statusbar\", \"Launch Tasks\", SETTING_KEYS, \"inherit\", false)",
             "start_line": 42,
             "end_line": 42,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
+            "source_digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
             "kind": "call",
             "resolved_target": "src/settingsActions.ts",
             "target_symbol": "changeSettings"
           },
           {
             "path": "src/persist.ts",
-            "symbol": "changeSettings(\"tasks.statusbar\", \"Status Bar Tasks\", SETTING_KEYS, \"defaults\", false)",
+            "symbol": "changeSettings(\"tasks.statusbar\", \"Launch Tasks\", SETTING_KEYS, \"defaults\", false)",
             "start_line": 46,
             "end_line": 46,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
+            "source_digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
             "kind": "call",
             "resolved_target": "src/settingsActions.ts",
             "target_symbol": "changeSettings"
@@ -17450,7 +17450,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
+            "source_digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
             "kind": "import",
             "resolved_target": "src/settingsActions.ts"
           }
@@ -17473,7 +17473,7 @@
             "start_line": 50,
             "end_line": 50,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
+            "source_digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
             "kind": "call",
             "resolved_target": "src/taskIdentity.ts",
             "target_symbol": "parseTaskIdentityKey"
@@ -17497,7 +17497,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "6a499cc7dd1eec4c87cb649667f134eae5b5cd95b5b532dcabc0cc550ea16931",
+            "source_digest": "7e20ffa08ec6407599bc4d4c584fe22a94e5de5e44a486a93610987d0ef833d3",
             "kind": "import",
             "resolved_target": "src/taskIdentity.ts"
           }
@@ -17520,7 +17520,7 @@
             "start_line": 11,
             "end_line": 11,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "call",
             "resolved_target": "external:javascript:node:crypto",
             "target_symbol": "createHash"
@@ -17544,7 +17544,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "import",
             "resolved_target": "external:javascript:node:crypto"
           }
@@ -17567,7 +17567,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           }
@@ -17590,7 +17590,7 @@
             "start_line": 11,
             "end_line": 11,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "call",
             "resolved_target": "src/match.ts",
             "target_symbol": "scopeUri"
@@ -17614,7 +17614,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "import",
             "resolved_target": "src/match.ts"
           }
@@ -17637,7 +17637,7 @@
             "start_line": 11,
             "end_line": 11,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "call",
             "resolved_target": "src/stableJson.ts",
             "target_symbol": "stableJson"
@@ -17661,7 +17661,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "85e6b41a1f0e46eac774851e349e686a649c48937c5cb7faa3d40ad6a4fb5b89",
+            "source_digest": "2cdb68716e252cbb6716a2618817eccddec24ab5ba04e5959263f21f18b10472",
             "kind": "import",
             "resolved_target": "src/stableJson.ts"
           }
@@ -18238,7 +18238,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           }
@@ -18261,7 +18261,7 @@
             "start_line": 68,
             "end_line": 68,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/attributes.ts",
             "target_symbol": "runningStatusLabel"
@@ -18272,7 +18272,7 @@
             "start_line": 80,
             "end_line": 80,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/attributes.ts",
             "target_symbol": "formatStatusBarText"
@@ -18283,7 +18283,7 @@
             "start_line": 86,
             "end_line": 86,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/attributes.ts",
             "target_symbol": "runningStatusLabel"
@@ -18303,11 +18303,11 @@
         "locations": [
           {
             "path": "src/statusBar.ts",
-            "symbol": "import {\r\n  formatStatusBarText,\r\n  parseColor,\r\n  resolveAttrs,\r\n  runKindOf,\r\n  runningStatusLabel,\r\n  shouldShowForFile,\r\n} from \"./attributes.ts\";",
+            "symbol": "import {\n  formatStatusBarText,\n  parseColor,\n  resolveAttrs,\n  runKindOf,\n  runningStatusLabel,\n  shouldShowForFile,\n} from \"./attributes.ts\";",
             "start_line": 2,
             "end_line": 9,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "import",
             "resolved_target": "src/attributes.ts"
           }
@@ -18330,7 +18330,7 @@
             "start_line": 188,
             "end_line": 188,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/load.ts",
             "target_symbol": "readSettings"
@@ -18341,7 +18341,7 @@
             "start_line": 251,
             "end_line": 251,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/load.ts",
             "target_symbol": "readSettings"
@@ -18352,7 +18352,7 @@
             "start_line": 283,
             "end_line": 283,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/load.ts",
             "target_symbol": "readSettings"
@@ -18376,7 +18376,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "import",
             "resolved_target": "src/load.ts"
           }
@@ -18399,7 +18399,7 @@
             "start_line": 11,
             "end_line": 11,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "import",
             "resolved_target": "src/load.ts"
           }
@@ -18422,7 +18422,7 @@
             "start_line": 161,
             "end_line": 161,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/match.ts",
             "target_symbol": "sameTask"
@@ -18433,7 +18433,7 @@
             "start_line": 253,
             "end_line": 253,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/match.ts",
             "target_symbol": "sameTask"
@@ -18444,7 +18444,7 @@
             "start_line": 286,
             "end_line": 286,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/match.ts",
             "target_symbol": "sameTask"
@@ -18468,7 +18468,7 @@
             "start_line": 13,
             "end_line": 13,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "import",
             "resolved_target": "src/match.ts"
           }
@@ -18491,29 +18491,29 @@
             "start_line": 175,
             "end_line": 175,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/overflowButton.ts",
             "target_symbol": "busyKind"
           },
           {
             "path": "src/statusBar.ts",
-            "symbol": "overflowButtonText({\r\n        compact: settings.compact,\r\n        icon: settings.select.icon,\r\n        label: settings.select.label,\r\n        showLabel: settings.select.showLabel,\r\n      })",
+            "symbol": "overflowButtonText({\n        compact: settings.compact,\n        icon: settings.select.icon,\n        label: settings.select.label,\n        showLabel: settings.select.showLabel,\n      })",
             "start_line": 195,
             "end_line": 200,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/overflowButton.ts",
             "target_symbol": "overflowButtonText"
           },
           {
             "path": "src/statusBar.ts",
-            "symbol": "overflowButtonText({\r\n    compact: settings.compact,\r\n    icon: settings.select.icon,\r\n    label: settings.select.label,\r\n    showLabel: settings.select.showLabel,\r\n    busy,\r\n  })",
+            "symbol": "overflowButtonText({\n    compact: settings.compact,\n    icon: settings.select.icon,\n    label: settings.select.label,\n    showLabel: settings.select.showLabel,\n    busy,\n  })",
             "start_line": 218,
             "end_line": 224,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/overflowButton.ts",
             "target_symbol": "overflowButtonText"
@@ -18537,7 +18537,7 @@
             "start_line": 10,
             "end_line": 10,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "import",
             "resolved_target": "src/overflowButton.ts"
           }
@@ -18560,7 +18560,7 @@
             "start_line": 294,
             "end_line": 294,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/recentTasks.ts",
             "target_symbol": "recentTaskKey"
@@ -18584,7 +18584,7 @@
             "start_line": 14,
             "end_line": 14,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "import",
             "resolved_target": "src/recentTasks.ts"
           }
@@ -18603,11 +18603,11 @@
         "locations": [
           {
             "path": "src/statusBar.ts",
-            "symbol": "runningItemText(\r\n    formatStatusBarText(built.attrs),\r\n    showRunningIndicator(runningSettings, built.attrs.runKind !== undefined),\r\n  )",
+            "symbol": "runningItemText(\n    formatStatusBarText(built.attrs),\n    showRunningIndicator(runningSettings, built.attrs.runKind !== undefined),\n  )",
             "start_line": 79,
             "end_line": 82,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/runningControls.ts",
             "target_symbol": "runningItemText"
@@ -18618,18 +18618,18 @@
             "start_line": 81,
             "end_line": 81,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/runningControls.ts",
             "target_symbol": "showRunningIndicator"
           },
           {
             "path": "src/statusBar.ts",
-            "symbol": "runningItemText(\r\n    menuText,\r\n    settings.compact && showRunningIndicator(settings.running, busy !== undefined),\r\n  )",
+            "symbol": "runningItemText(\n    menuText,\n    settings.compact && showRunningIndicator(settings.running, busy !== undefined),\n  )",
             "start_line": 225,
             "end_line": 228,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "call",
             "resolved_target": "src/runningControls.ts",
             "target_symbol": "runningItemText"
@@ -18653,7 +18653,7 @@
             "start_line": 15,
             "end_line": 15,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "import",
             "resolved_target": "src/runningControls.ts"
           }
@@ -18672,11 +18672,11 @@
         "locations": [
           {
             "path": "src/statusBar.ts",
-            "symbol": "import type {\r\n  ColorValue,\r\n  ResolvedAttrs,\r\n  RunKind,\r\n  RunningControlSettings,\r\n  StatusBarSettings,\r\n} from \"./types.ts\";",
+            "symbol": "import type {\n  ColorValue,\n  ResolvedAttrs,\n  RunKind,\n  RunningControlSettings,\n  StatusBarSettings,\n} from \"./types.ts\";",
             "start_line": 16,
             "end_line": 22,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "9f0961d80e9d90a0f05b3d0f2aa636c66ac75c21de2182cb3bc7d99a83df8066",
+            "source_digest": "e909ad5cdc2917dd057cf8e867b47ba97d621a2e7786289372138f8885d679d3",
             "kind": "import",
             "resolved_target": "src/types.ts"
           }
@@ -18699,7 +18699,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3ea6ae0b1140b21c4c371b74f1648cfcc8fb50c7f02ecfcd7a093576ffd64063",
+            "source_digest": "5d1f3516f32c99903fb3ecc1f9752b2f2e007c58a33b34769069cbbd876f5664",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           }
@@ -18722,7 +18722,7 @@
             "start_line": 17,
             "end_line": 17,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3ea6ae0b1140b21c4c371b74f1648cfcc8fb50c7f02ecfcd7a093576ffd64063",
+            "source_digest": "5d1f3516f32c99903fb3ecc1f9752b2f2e007c58a33b34769069cbbd876f5664",
             "kind": "call",
             "resolved_target": "src/match.ts",
             "target_symbol": "sameTask"
@@ -18746,7 +18746,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3ea6ae0b1140b21c4c371b74f1648cfcc8fb50c7f02ecfcd7a093576ffd64063",
+            "source_digest": "5d1f3516f32c99903fb3ecc1f9752b2f2e007c58a33b34769069cbbd876f5664",
             "kind": "import",
             "resolved_target": "src/match.ts"
           }
@@ -18769,7 +18769,7 @@
             "start_line": 22,
             "end_line": 22,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3ea6ae0b1140b21c4c371b74f1648cfcc8fb50c7f02ecfcd7a093576ffd64063",
+            "source_digest": "5d1f3516f32c99903fb3ecc1f9752b2f2e007c58a33b34769069cbbd876f5664",
             "kind": "call",
             "resolved_target": "src/taskTerminal.ts",
             "target_symbol": "terminalNameMatchesTask"
@@ -18780,7 +18780,7 @@
             "start_line": 154,
             "end_line": 154,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3ea6ae0b1140b21c4c371b74f1648cfcc8fb50c7f02ecfcd7a093576ffd64063",
+            "source_digest": "5d1f3516f32c99903fb3ecc1f9752b2f2e007c58a33b34769069cbbd876f5664",
             "kind": "call",
             "resolved_target": "src/taskTerminal.ts",
             "target_symbol": "terminalNameMatchesTask"
@@ -18804,7 +18804,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-typescript",
-            "source_digest": "3ea6ae0b1140b21c4c371b74f1648cfcc8fb50c7f02ecfcd7a093576ffd64063",
+            "source_digest": "5d1f3516f32c99903fb3ecc1f9752b2f2e007c58a33b34769069cbbd876f5664",
             "kind": "import",
             "resolved_target": "src/taskTerminal.ts"
           }
@@ -19255,7 +19255,7 @@
             "start_line": 28,
             "end_line": 28,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:@vscode/test-electron",
             "target_symbol": "downloadAndUnzipVSCode"
@@ -19266,7 +19266,7 @@
             "start_line": 29,
             "end_line": 32,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:@vscode/test-electron",
             "target_symbol": "resolveCliArgsFromVSCodeExecutablePath"
@@ -19277,7 +19277,7 @@
             "start_line": 70,
             "end_line": 76,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:@vscode/test-electron",
             "target_symbol": "runTests"
@@ -19301,7 +19301,7 @@
             "start_line": 6,
             "end_line": 10,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:@vscode/test-electron"
           }
@@ -19324,7 +19324,7 @@
             "start_line": 33,
             "end_line": 50,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:node:child_process",
             "target_symbol": "spawnSync"
@@ -19348,7 +19348,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:child_process"
           }
@@ -19371,7 +19371,7 @@
             "start_line": 18,
             "end_line": 18,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "readdir"
@@ -19382,7 +19382,7 @@
             "start_line": 24,
             "end_line": 24,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "mkdtemp"
@@ -19393,7 +19393,7 @@
             "start_line": 79,
             "end_line": 84,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:node:fs",
             "target_symbol": "rm"
@@ -19417,7 +19417,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:fs"
           }
@@ -19440,7 +19440,7 @@
             "start_line": 3,
             "end_line": 3,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:os"
           }
@@ -19463,7 +19463,7 @@
             "start_line": 4,
             "end_line": 4,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:path"
           }
@@ -19486,7 +19486,7 @@
             "start_line": 12,
             "end_line": 12,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "call",
             "resolved_target": "external:javascript:node:url",
             "target_symbol": "fileURLToPath"
@@ -19510,7 +19510,7 @@
             "start_line": 5,
             "end_line": 5,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "97e9fa49506c8a87ab2e2d3c92a8f377c19e93c4eb4accc0940c0a4d6b838d52",
+            "source_digest": "7398f48f7803364c7e58ce6a4757f09daf9e77e26170233a09b5d8f657678ffb",
             "kind": "import",
             "resolved_target": "external:javascript:node:url"
           }
@@ -19731,7 +19731,7 @@
             "start_line": 35,
             "end_line": 39,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "deepEqual"
@@ -19742,7 +19742,7 @@
             "start_line": 60,
             "end_line": 64,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "equal"
@@ -19753,7 +19753,7 @@
             "start_line": 65,
             "end_line": 69,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "call",
             "resolved_target": "external:javascript:node:assert",
             "target_symbol": "equal"
@@ -19777,7 +19777,7 @@
             "start_line": 1,
             "end_line": 1,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "import",
             "resolved_target": "external:javascript:node:assert"
           }
@@ -19800,7 +19800,7 @@
             "start_line": 2,
             "end_line": 2,
             "extractor": "tree-sitter-javascript",
-            "source_digest": "4ae7438546d8ee4a7300f82ca8c65186fbefc8788d677f5fa204e3a7e737f7d3",
+            "source_digest": "28d8a2a90f0ee2f6cb6786109a647e53a204e2e3814d5bb6f47af1b96776244d",
             "kind": "import",
             "resolved_target": "external:javascript:vscode"
           }
@@ -19823,7 +19823,7 @@
             "start_line": 1,
             "end_line": 11,
             "extractor": "json-manifest",
-            "source_digest": "f7f150fb21a1a55d03285c26f89d12e902478d7e109cf6e876c4fa6ca13a15a7",
+            "source_digest": "33f93d640b2eb667d838d8bd30ade62cd6d1c865377efecef1080a2e508b1884",
             "kind": "manifest-entry",
             "field": "main",
             "resolved_target": "test/runner/extension.cjs"
@@ -20226,7 +20226,7 @@
     }
   ],
   "triggers": [],
-  "source_digest": "fcd32441f6a1b7279655d8b4b5765f19f0f7436630c12a3c30e1515c2745f679",
+  "source_digest": "02703ae7fc9eedf89c472303df04576afb23457f7a2c63a5758d74a5172c1636",
   "changes": {
     "added_nodes": [],
     "removed_nodes": [],
@@ -20237,5 +20237,5 @@
     "changed": false,
     "changed_node_ids": []
   },
-  "generation_id": "d2b0205c6757c54c1d154d788f17d64dbf3aa9b7b0a5c132118708bb21848e4c"
+  "generation_id": "cb3b8d1ae26250c21022aec58bd33b72bf11a1f5727fce9b79cc76a7a4f3fd12"
 }

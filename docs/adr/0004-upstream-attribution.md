@@ -5,7 +5,7 @@ Date: 2026-09-03
 
 ## Context
 
-Earlier drafts described Status Bar Tasks as an adaptation of another project and packaged a third-party MIT notice.
+Earlier drafts described Launch Tasks as an adaptation of another project and packaged a third-party MIT notice.
 
 This product is an independent implementation. Public attribution of another project is not part of the contract.
 

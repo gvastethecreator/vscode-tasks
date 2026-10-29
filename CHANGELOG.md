@@ -1,6 +1,11 @@
 # Changelog
 
-All notable changes to Status Bar Tasks are documented in this file.
+All notable changes to Launch Tasks are documented in this file.
+
+## [0.2.0] - 2026-10-29
+
+- Renamed the extension from Status Bar Tasks (`status-bar-tasks`) to Launch Tasks (`launch-tasks`). The extension id is now `gvastethecreator.launch-tasks`, command ids use the `launchTasks.*` prefix, and the recent-tasks workspace state key changed, so recent references start empty.
+- The `tasks.statusbar.*` settings and `options.statusbar` task metadata are unchanged.
 
 ## [0.1.1] - 2026-10-26
 

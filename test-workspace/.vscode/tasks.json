@@ -5,7 +5,7 @@
       "label": "echo",
       "type": "shell",
       "command": "echo",
-      "args": ["status-bar-tasks"],
+      "args": ["launch-tasks"],
       "problemMatcher": [],
       "options": {
         "statusbar": {

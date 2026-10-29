@@ -1,4 +1,4 @@
-# Status Bar Tasks fixture
+# Launch Tasks fixture
 
 Open this folder with **Run Extension**.
 

@@ -2,7 +2,7 @@
 
 ## Supported version
 
-Security updates target the latest published version of Status Bar Tasks.
+Security updates target the latest published version of Launch Tasks.
 
 ## Report a vulnerability
 
@@ -14,7 +14,7 @@ Do not include real secrets, task commands, environment values, or private works
 
 ## Security boundary
 
-Status Bar Tasks reads workspace task sources and calls the public VS Code Tasks API.
+Launch Tasks reads workspace task sources and calls the public VS Code Tasks API.
 
 The extension does not provide telemetry, a service, or a product network client.
 

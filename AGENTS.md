@@ -1,6 +1,6 @@
-# Status Bar Tasks
+# Launch Tasks
 
-VS Code extension `gvastethecreator.status-bar-tasks`. pnpm. TypeScript in `src/`. esbuild writes `dist/extension.cjs`.
+VS Code extension `gvastethecreator.launch-tasks`. pnpm. TypeScript in `src/`. esbuild writes `dist/extension.cjs`.
 
 ## Commands
 

@@ -3,7 +3,7 @@ import type * as vscode from "vscode";
 import { scopeUri } from "./match.ts";
 import { stableJson } from "./stableJson.ts";
 
-const KEY = "statusBarTasks.recentReferences";
+const KEY = "launchTasks.recentReferences";
 
 export function recentTaskKey(task: vscode.Task): string {
   // Store only an opaque reference; never persist commands, arguments or env.

@@ -205,7 +205,7 @@ export async function controlExecution(execution: vscode.TaskExecution, restart:
     if (generation !== owner || !vscode.workspace.isTrusted) return;
     await vscode.tasks.executeTask(execution.task);
   } catch {
-    void vscode.window.showWarningMessage("Status Bar Tasks could not restart the selected execution.");
+    void vscode.window.showWarningMessage("Launch Tasks could not restart the selected execution.");
   } finally {
     subscription?.dispose();
     if (timer) clearTimeout(timer);

@@ -1,5 +1,5 @@
 {
-  "name": "status-bar-tasks-fixture",
+  "name": "launch-tasks-fixture",
   "private": true,
   "scripts": {
     "hello": "node -e \"console.log('hello')\"",

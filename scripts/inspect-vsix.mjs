@@ -10,9 +10,9 @@ const filename = requested
   ? path.resolve(root, requested)
   : path.join(
       root,
-      (await readdir(root)).find((name) => /^status-bar-tasks(?:-.*)?\.vsix$/.test(name)) || "",
+      (await readdir(root)).find((name) => /^launch-tasks(?:-.*)?\.vsix$/.test(name)) || "",
     );
-assert.ok(filename.endsWith(".vsix"), "No Status Bar Tasks VSIX found.");
+assert.ok(filename.endsWith(".vsix"), "No Launch Tasks VSIX found.");
 assert.ok((await stat(filename)).size < 5 * 1024 * 1024, "VSIX exceeds the 5 MB budget.");
 
 const { names, contents } = await inspect(filename);
@@ -41,7 +41,7 @@ for (const name of names) {
 }
 
 const manifest = JSON.parse(contents.get("extension/package.json").toString("utf8"));
-assert.equal(manifest.name, "status-bar-tasks");
+assert.equal(manifest.name, "launch-tasks");
 assert.equal(manifest.version, JSON.parse(await readFile(path.join(root, "package.json"), "utf8")).version);
 assert.equal(manifest.main, "./dist/extension.cjs");
 assert.deepEqual(manifest.extensionKind, ["workspace"]);

@@ -1,16 +1,16 @@
-# PDR — Status Bar Tasks
+# PDR — Launch Tasks
 
 Repo: `X:\\vscode-extensions\\vscode-tasks`
 Remote: `gvastethecreator/vscode-tasks`
-Extension id: `gvastethecreator.status-bar-tasks`
+Extension id: `gvastethecreator.launch-tasks`
 
 ## Status
 
-0.1.1 release candidate · Priority P0
+0.2.0 release candidate · Priority P0
 
 ## Product summary
 
-Status Bar Tasks gives workspace tasks a small, controlled surface in the VS Code Status Bar.
+Launch Tasks gives workspace tasks a small, controlled surface in the VS Code Status Bar.
 
 The extension keeps one task menu on the Status Bar. Users can pin up to ten tasks beside that menu.
 
@@ -170,7 +170,7 @@ The support link opens the public project repository after an explicit click.
 
 ## Assets
 
-`media/source/status-bar-tasks-approved.png` is the accepted native-alpha Imagegen source for the Tag Mate-aligned, vectorized semi-3D task list in a strict front view. `media/icon.png` is its direct alpha-preserving 256×256 contain render; no SVG reinterpretation remains. `media/preview.png` shows the task menu and pinned tasks over synthetic TypeScript code, while `media/preview-settings.png` shows the compact settings panel on its own, without the sidebar or source editor. Both are native-alpha captures from Status Bar Tasks 0.1.1 installed in stable VS Code.
+`media/source/launch-tasks-approved.png` is the accepted native-alpha Imagegen source for the Tag Mate-aligned, vectorized semi-3D task list in a strict front view. `media/icon.png` is its direct alpha-preserving 256×256 contain render; no SVG reinterpretation remains. `media/preview.png` shows the task menu and pinned tasks over synthetic TypeScript code, while `media/preview-settings.png` shows the compact settings panel on its own, without the sidebar or source editor. Both are native-alpha captures from Launch Tasks 0.1.1 installed in stable VS Code.
 
 ## Explicit non-goals
 
@@ -212,8 +212,8 @@ The two settings actions first ask for one scope. Apply Factory Defaults writes 
 
 Command identifiers:
 
-- `statusBarTasks.run`: Run Task from Status Bar
-- `statusBarTasks.select`: Run Task...
-- `statusBarTasks.openPanel`: Open Status Bar Tasks Settings
-- `statusBarTasks.setDefaults`: Apply Factory Defaults...
-- `statusBarTasks.resetSettings`: Reset to Inherited Settings...
+- `launchTasks.run`: Run Task
+- `launchTasks.select`: Run Task...
+- `launchTasks.openPanel`: Open Launch Tasks Settings
+- `launchTasks.setDefaults`: Apply Factory Defaults...
+- `launchTasks.resetSettings`: Reset to Inherited Settings...

@@ -19,8 +19,8 @@ export function openSettingsPanel(
 
   const mediaRoot = vscode.Uri.joinPath(context.extensionUri, "media");
   panel = vscode.window.createWebviewPanel(
-    "statusBarTasks.settings",
-    "Status Bar Tasks",
+    "launchTasks.settings",
+    "Launch Tasks",
     vscode.ViewColumn.Beside,
     {
       enableScripts: true,
@@ -62,13 +62,13 @@ function renderHtml(webview: vscode.Webview, mediaRoot: vscode.Uri): string {
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="${csp}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Status Bar Tasks</title>
+  <title>Launch Tasks</title>
   <link rel="stylesheet" href="${styleUri}">
 </head>
 <body>
   <main class="page">
     <header>
-      <h1>Status Bar Tasks</h1>
+      <h1>Launch Tasks</h1>
       <p class="muted" id="statusLine" role="status"></p>
     </header>
 

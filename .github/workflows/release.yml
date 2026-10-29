@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: status-bar-tasks-release
+  group: launch-tasks-release
   cancel-in-progress: false
 
 jobs:
@@ -48,7 +48,7 @@ jobs:
         run: node scripts/release-artifact.mjs record
       - uses: actions/upload-artifact@v7
         with:
-          name: status-bar-tasks-vsix
+          name: launch-tasks-vsix
           path: |
             *.vsix
             *.vsix.sha256
@@ -79,7 +79,7 @@ jobs:
           node-version: "22"
       - uses: actions/download-artifact@v7
         with:
-          name: status-bar-tasks-vsix
+          name: launch-tasks-vsix
       - name: Verify artifact and create GitHub Release
         run: node scripts/release-artifact.mjs publish-github
 
@@ -107,7 +107,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v7
         with:
-          name: status-bar-tasks-vsix
+          name: launch-tasks-vsix
       - name: Verify artifact, source and tag
         run: node scripts/release-artifact.mjs verify-remote
       - run: pnpm exec vsce publish --packagePath "${{ needs.prepare.outputs.vsix }}"
@@ -138,7 +138,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v7
         with:
-          name: status-bar-tasks-vsix
+          name: launch-tasks-vsix
       - name: Verify artifact, source and tag
         run: node scripts/release-artifact.mjs verify-remote
       - run: pnpm exec ovsx publish "${{ needs.prepare.outputs.vsix }}" --pat "$OVSX_PAT"

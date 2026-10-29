@@ -1,8 +1,8 @@
-# Status Bar Tasks context
+# Launch Tasks context
 
 ## Purpose
 
-Status Bar Tasks connects workspace task metadata to a bounded Status Bar menu.
+Launch Tasks connects workspace task metadata to a bounded Status Bar menu.
 
 ## Terms
 

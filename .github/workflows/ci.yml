@@ -82,6 +82,6 @@ jobs:
       - run: xvfb-run -a pnpm run test:vsix
       - uses: actions/upload-artifact@v6
         with:
-          name: status-bar-tasks-vsix
-          path: status-bar-tasks.vsix
+          name: launch-tasks-vsix
+          path: launch-tasks.vsix
           if-no-files-found: error

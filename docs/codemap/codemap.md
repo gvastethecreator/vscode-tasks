@@ -1,7 +1,7 @@
 # Code map: vscode-tasks
 
-Generated: 2026-10-26T07:41:56Z | Commit: `f7b3c0787281` | Schema: 2
-Generation: `d2b0205c6757c54c1d154d788f17d64dbf3aa9b7b0a5c132118708bb21848e4c`
+Generated: 2026-10-29T20:08:36Z | Commit: `14d18999bd62` | Schema: 2
+Generation: `cb3b8d1ae26250c21022aec58bd33b72bf11a1f5727fce9b79cc76a7a4f3fd12`
 Scope: . | Inventory: working-tree
 Nodes: 71 | Edges: 250 | Flows: 0
 

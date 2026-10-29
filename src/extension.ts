@@ -224,11 +224,11 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand(OpenPanelCommand, () => {
       openSettingsPanel(context, panelState, receivePanelMessage);
     }),
-    vscode.commands.registerCommand("statusBarTasks.resetSettings", async () => {
+    vscode.commands.registerCommand("launchTasks.resetSettings", async () => {
       await resetStatusbarSettings();
       requestRefresh(0);
     }),
-    vscode.commands.registerCommand("statusBarTasks.setDefaults", async () => {
+    vscode.commands.registerCommand("launchTasks.setDefaults", async () => {
       await setDefaultStatusbarSettings();
       requestRefresh(0);
     }),

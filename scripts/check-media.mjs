@@ -6,7 +6,7 @@ import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const media = path.join(root, "media");
-const source = path.join(media, "source", "status-bar-tasks-approved.png");
+const source = path.join(media, "source", "launch-tasks-approved.png");
 const expectedIcon = await sharp(source)
   .ensureAlpha()
   .resize(256, 256, {

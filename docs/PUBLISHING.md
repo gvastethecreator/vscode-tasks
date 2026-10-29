@@ -1,6 +1,6 @@
-# Publishing Status Bar Tasks
+# Publishing Launch Tasks
 
-Extension id: `gvastethecreator.status-bar-tasks`.
+Extension id: `gvastethecreator.launch-tasks`.
 
 Publishing is an operator action. Building a VSIX does not authorize a tag, a GitHub Release, or a registry upload.
 
@@ -10,7 +10,7 @@ The **Release** workflow starts from **Actions → Release → Run workflow**. D
 
 1. Make sure that the CI run is green.
 2. Run **Release** with `artifact-only` from `main`.
-3. Download `status-bar-tasks.vsix` from the workflow artifact.
+3. Download `launch-tasks.vsix` from the workflow artifact.
 4. Make sure that the artifact checksum matches the SHA-256 file.
 5. Install the VSIX in a clean VS Code profile.
 6. Run, focus, and edit the fixture tasks.
@@ -43,7 +43,7 @@ Marketplace: upload the exact verified VSIX at [Marketplace management](https://
 Open VSX:
 
 ```powershell
-pnpm exec ovsx publish .\status-bar-tasks.vsix -p $env:OVSX_PAT
+pnpm exec ovsx publish .\launch-tasks.vsix -p $env:OVSX_PAT
 ```
 
 Never place a PAT in a command, an issue, a log, or a document.

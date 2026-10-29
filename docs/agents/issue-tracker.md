@@ -7,7 +7,7 @@ GitHub Issues and the linked GitHub Project hold live work state. Local Markdown
 - Repository: `gvastethecreator/vscode-tasks`
 - Project owner: `gvastethecreator`
 - Project number: `31`
-- Project title: `Status Bar Tasks`
+- Project title: `Launch Tasks`
 - Project URL: https://github.com/users/gvastethecreator/projects/31
 - Local root: `.scratch/vscode-tasks/`
 

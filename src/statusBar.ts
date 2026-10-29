@@ -21,9 +21,9 @@ import type {
   StatusBarSettings,
 } from "./types.ts";
 
-export const RunTaskCommand = "statusBarTasks.run";
-export const SelectTaskCommand = "statusBarTasks.select";
-export const OpenPanelCommand = "statusBarTasks.openPanel";
+export const RunTaskCommand = "launchTasks.run";
+export const SelectTaskCommand = "launchTasks.select";
+export const OpenPanelCommand = "launchTasks.openPanel";
 
 const TASK_PRIORITY = 50;
 const MENU_PRIORITY = 49;
@@ -80,7 +80,7 @@ function applyBuilt(
     formatStatusBarText(built.attrs),
     showRunningIndicator(runningSettings, built.attrs.runKind !== undefined),
   );
-  slot.item.name = "Status Bar Tasks: " + built.task.name;
+  slot.item.name = "Launch Tasks: " + built.task.name;
   slot.item.accessibilityInformation = {
     label: built.attrs.runKind
       ? runningStatusLabel(built.attrs.runKind) + " task " + built.task.name
@@ -105,7 +105,7 @@ function ensureSlots(count: number): void {
   while (slots.length < count) {
     const index = slots.length;
     const item = vscode.window.createStatusBarItem(
-      "statusBarTasks.pinned." + index,
+      "launchTasks.pinned." + index,
       vscode.StatusBarAlignment.Left,
       TASK_PRIORITY,
     );
@@ -122,14 +122,14 @@ function ensureSlots(count: number): void {
 function ensureMenu(): vscode.StatusBarItem {
   if (!menu) {
     menu = vscode.window.createStatusBarItem(
-      "statusBarTasks.menu",
+      "launchTasks.menu",
       vscode.StatusBarAlignment.Left,
       MENU_PRIORITY,
     );
-    menu.name = "Status Bar Tasks";
+    menu.name = "Launch Tasks";
     menu.command = SelectTaskCommand;
     menu.tooltip = "Run a workspace task or open settings";
-    menu.accessibilityInformation = { label: "Open Status Bar Tasks menu" };
+    menu.accessibilityInformation = { label: "Open Launch Tasks menu" };
   }
   return menu;
 }
@@ -321,7 +321,7 @@ export function overflowPicks(recentKeys: readonly string[] = []): OverflowPick[
     picks.push({ label: "", kind: vscode.QuickPickItemKind.Separator });
   }
   picks.push({
-    label: "$(gear) Open Status Bar Tasks Settings",
+    label: "$(gear) Open Launch Tasks Settings",
     openSettings: true,
   });
   return picks;
