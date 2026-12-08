@@ -80,7 +80,7 @@ jobs:
       - run: pnpm run vsix
       - run: pnpm run inspect:vsix
       - run: xvfb-run -a pnpm run test:vsix
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: status-bar-tasks-vsix
           path: status-bar-tasks.vsix
