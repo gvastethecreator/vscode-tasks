@@ -40,7 +40,7 @@ Open a folder with VS Code tasks, then run **Launch Tasks: Open Launch Tasks Set
 
 Remote Development is supported. Virtual Workspaces, browser hosts, and Restricted Mode are not. No telemetry or product network requests.
 
-More details: [product contract](docs/PDR.md) · [compatibility](docs/COMPATIBILITY.md) · [publishing](docs/PUBLISHING.md)
+More details: [compatibility](docs/COMPATIBILITY.md) · [publishing](docs/PUBLISHING.md)
 
 ---
 
