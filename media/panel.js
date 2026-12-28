@@ -88,9 +88,10 @@
   function showEmojiMenu(button, key) {
     emojiKey = key;
     const rect = button.getBoundingClientRect();
-    emojiMenu.style.left = Math.max(8, rect.left) + "px";
-    emojiMenu.style.top = rect.bottom + 4 + "px";
     emojiMenu.hidden = false;
+    emojiMenu.style.left = Math.max(8, Math.min(rect.left, innerWidth - emojiMenu.offsetWidth - 8)) + "px";
+    emojiMenu.style.top = Math.max(8, Math.min(rect.bottom + 4, innerHeight - emojiMenu.offsetHeight - 8)) + "px";
+    emojiMenu.querySelector("button")?.focus();
   }
 
   function renderTask(task) {
@@ -111,7 +112,20 @@
     show.addEventListener("change", () => {
       send({ type: "setTaskHide", key: task.key, hide: !show.checked });
     });
-    showLabel.append(show);
+    showLabel.append(show, text("span", task.label || task.title));
+    const position = text("span", "", "position");
+    const controls = document.createElement("div");
+    controls.className = "controls";
+    const customize = text("button", "Edit", "customize");
+    customize.type = "button";
+    customize.setAttribute("aria-label", "Customize " + description);
+    customize.setAttribute("aria-expanded", "false");
+    customize.disabled = disabled;
+    controls.hidden = true;
+    customize.addEventListener("click", () => {
+      controls.hidden = !controls.hidden;
+      customize.setAttribute("aria-expanded", String(!controls.hidden));
+    });
 
     const emoji = document.createElement("button");
     emoji.type = "button";
@@ -139,7 +153,7 @@
     picker.disabled = disabled;
     picker.setAttribute("aria-label", "Color for " + description);
 
-    const color = input("color", task.color, "#22C1D6", 80, disabled);
+    const color = input("color", task.color, "Default", 80, disabled);
     color.setAttribute("aria-label", "Color value for " + description);
     picker.addEventListener("change", () => {
       color.value = picker.value;
@@ -161,7 +175,9 @@
       send({ type: "openTaskSource", key: task.key });
     });
 
-    article.append(showLabel, emoji, label, picker, color, edit);
+    edit.title = "Open task definition";
+    controls.append(emoji, label, picker, color, edit);
+    article.append(showLabel, position, customize, controls);
     if (task.problem) article.append(text("p", task.problem, "problem"));
     return article;
   }
@@ -197,50 +213,66 @@
     }
   }
 
-  function renderPreview(state) {
-    preview.replaceChildren();
-    if (state.compact) {
-      const icon = state.selectIcon || "run-all";
-      const shown = state.selectShowLabel && state.selectLabel
-        ? "$(" + icon + ") " + state.selectLabel
-        : "$(" + icon + ")";
-      preview.append(text("span", shown, "pill"));
-      return;
+  function previewItem(label, color, highlight) {
+    const button = text("span", "", "status-item");
+    const match = label.match(/^\$\(([a-z0-9-]+)(?:~spin)?\)\s*/);
+    if (match) {
+      const glyph = iconMenu.querySelector('[data-icon="' + match[1] + '"] svg');
+      if (glyph) button.append(glyph.cloneNode(true));
+      else button.append(text("span", match[1] === "sync" ? "↻" : "▷"));
+      label = label.slice(match[0].length);
     }
-    const visible = state.tasks.filter((task) => !task.hide).slice(0, state.limit);
-    if (visible.length === 0) {
-      preview.append(text("span", "No tasks shown", "pill"));
-    } else {
-      for (const task of visible) {
-        const shown = ((task.emoji ? task.emoji + " " : "") + (task.label || "")).trim();
-        const pill = text("span", shown || task.title, "pill");
-        const color = previewColor(task.color);
-        if (color) pill.style.color = color;
-        preview.append(pill);
-      }
-    }
+    button.append(label);
+    if (color) button.style.color = previewColor(color);
+    if (highlight) button.style.backgroundColor = previewColor(highlight);
+    return button;
+  }
 
-    const sample = document.createElement("span");
-    sample.className = state.runningHighlight ? "running-pill" : "pill";
-    const segment = document.createElement("span");
-    segment.className = "seg";
-    if (state.runningIndicator) {
-      const dot = document.createElement("span");
-      dot.className = "dot";
-      dot.title = "Running";
-      segment.append(dot);
+  function renderPreview(state) {
+    const { buttons, available, menu } = state.bar;
+    preview.replaceChildren();
+    for (const item of buttons) preview.append(previewItem(item.text, item.color, item.highlight));
+    if (menu) {
+      const more = previewItem(menu, state.selectColor);
+      more.classList.add("menu");
+      more.title = "Task menu";
+      preview.append(more);
     }
-    segment.append("echo");
-    sample.append(segment);
-    preview.append(sample);
+    preview.hidden = !menu && buttons.length === 0;
+    statusLine.textContent = !state.hasWorkspace ? "Open a folder to set up tasks."
+      : !state.tasks.length ? "Add tasks to .vscode/tasks.json to get started."
+      : state.compact ? "Menu only. Turn off Menu only to show individual tasks."
+      : state.limit === 0 ? "The task limit is zero. Raise it in Appearance and limits to show tasks."
+      : buttons.length + " of " + state.tasks.length + " tasks on the bar." +
+        (buttons.length === state.limit && buttons.length < state.tasks.length
+          ? " Uncheck a task to make room." : " Checked tasks appear in order.");
+    if (state.unsavedTasks) {
+      statusLine.textContent += " Review and save the task file before changing workspace settings.";
+    }
+    byId("slotCount").textContent = state.compact ? "Menu only" : state.limit + (state.limit === 1 ? " slot" : " slots");
+    const pinned = new Set(buttons.map((item) => item.key));
+    const matches = new Set(available);
+    for (const [index, row] of [...taskList.querySelectorAll(".task")].entries()) {
+      const task = state.tasks[index];
+      const onBar = pinned.has(task.key);
+      row.dataset.pinned = String(onBar);
+      row.querySelector(".position").textContent = onBar ? "On bar"
+        : task.problem ? "Check task"
+        : !matches.has(task.key) ? "File filter"
+        : task.hide || state.compact ? "Menu only"
+        : "Menu · limit reached";
+      row.querySelector(".show span").textContent = task.label || task.title;
+      row.querySelector(".show input").checked = !task.hide;
+      row.querySelector(".emoji-pick").textContent = task.emoji || "·";
+    }
   }
 
   function renderState(state) {
-    statusLine.textContent = state.hasWorkspace
-      ? state.compact
-        ? "Menu button only. " + state.visibleCount + " tasks in the list."
-        : Math.min(state.visibleCount, state.limit) + " of " + state.tasks.length + " tasks on the status bar."
-      : "Open a folder to edit workspace tasks.";
+    byId("workspace").textContent = state.hasWorkspace ? state.workspaceName : "";
+    for (const control of [defaultHide, compact, runningIndicator, runningHighlight,
+      showSelectLabel, defaultPicker, defaultColor, selectPicker, selectColor, setDefaults]) {
+      control.disabled = !state.hasWorkspace;
+    }
     defaultHide.checked = state.defaultHide;
     compact.checked = state.compact;
     runningIndicator.checked = state.runningIndicator;
@@ -259,17 +291,27 @@
     if (document.activeElement !== defaultPicker) defaultPicker.value = pickerValue(state.defaultColor);
     resetSettings.disabled = !state.hasWorkspace;
 
-    renderEmojiMenu(state.emojis);
+    if (!emojiMenu.childElementCount) renderEmojiMenu(state.emojis);
 
     diagnostics.replaceChildren();
     for (const message of state.diagnostics) diagnostics.append(text("p", message, "diagnostic"));
 
-    if (!taskList.contains(document.activeElement)) {
+    const rows = taskList.querySelectorAll(".task");
+    if (!rows.length || rows.length !== state.tasks.length || state.tasks.some((task, i) =>
+        !task.editable || rows[i].dataset.key !== task.key ||
+        rows[i].querySelector(".problem")?.textContent !== task.problem)) {
       taskList.replaceChildren();
       if (state.tasks.length === 0) {
         taskList.append(text("p", "No workspace tasks found.", "muted"));
       } else {
         for (const task of state.tasks) taskList.append(renderTask(task));
+      }
+    }
+    for (const [index, row] of [...taskList.querySelectorAll(".task")].entries()) {
+      const task = state.tasks[index];
+      for (const field of ["label", "color", "picker"]) {
+        const control = row.querySelector('[data-field="' + field + '"]');
+        if (control !== document.activeElement) control.value = field === "picker" ? pickerValue(task.color) : task[field];
       }
     }
     renderPreview(state);

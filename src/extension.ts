@@ -151,6 +151,7 @@ async function handlePanelMessage(message: PanelMessage): Promise<void> {
   } catch (error) {
     const text = error instanceof Error ? error.message : String(error);
     log(text);
+    postPanelState(panelState());
     // Do not await: the toast settles only on dismiss and would stall the message queue.
     void vscode.window.showErrorMessage(text);
   }
@@ -262,6 +263,7 @@ export function activate(context: vscode.ExtensionContext): void {
         items,
         isTaskRunning(event.execution.task, runningTasks()),
       );
+      postPanelState(panelState());
     }),
     vscode.tasks.onDidEndTask((event) => {
       applyRunningState(
@@ -274,6 +276,7 @@ export function activate(context: vscode.ExtensionContext): void {
             .map((execution) => execution.task),
         ),
       );
+      postPanelState(panelState());
     }),
   );
   if (workspaceWatcher) {

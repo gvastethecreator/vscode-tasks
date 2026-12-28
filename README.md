@@ -19,24 +19,28 @@ Keep every matched task in one menu and pin up to ten frequent tasks beside it.
 <table>
   <tr>
     <td width="50%"><img src="media/preview.png" alt="Launch Tasks menu over example TypeScript code in VS Code" width="100%"></td>
-    <td width="50%"><img src="media/preview-settings.png" alt="Launch Tasks settings shown without the sidebar or source editor" width="100%"></td>
+    <td width="50%"><img src="media/preview-settings.png" alt="Three tasks on the status bar and a fourth in the menu because the bar is full" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub>Task menu and pinned tasks</sub></td>
-    <td align="center"><sub>Compact settings</sub></td>
+    <td align="center"><sub>See which tasks fit on the bar</sub></td>
   </tr>
 </table>
 
 ## Highlights
 
-- Pin, label, color, and reorder workspace tasks from a compact settings panel.
+- Choose which tasks appear on the bar and give them custom labels, emoji, and colors.
 - Start idle tasks and focus the terminal of running tasks.
 - Optional task icons, file filters, and running states.
 - Shell, process, compound, background, and provider tasks.
 
 ## Use
 
-Open a folder with VS Code tasks, then run **Launch Tasks: Open Launch Tasks Settings** and pin the tasks you want. All matched tasks remain available from the main task menu.
+Open a folder with VS Code tasks and run **Launch Tasks: Open Launch Tasks Settings**. The first three eligible tasks appear on the bar by default. Uncheck one to make room for the next. All matched tasks stay in the task menu.
+
+Choose **Edit** to change a label, emoji, or color, or open the task definition. Expand **Appearance and limits** to change the number of buttons, customize the menu, or switch to **Menu only**.
+
+Task edits stay open for review and undo. Save the task file before changing workspace settings.
 
 Remote Development is supported. Virtual Workspaces, browser hosts, and Restricted Mode are not. No telemetry or product network requests.
 

@@ -16,6 +16,7 @@ export type PanelTaskRow = {
 
 export type PanelState = {
   hasWorkspace: boolean;
+  unsavedTasks: boolean;
   workspaceName: string;
   defaultHide: boolean;
   defaultColor: string;
@@ -27,7 +28,6 @@ export type PanelState = {
   selectIcon: string;
   runningIndicator: boolean;
   runningHighlight: boolean;
-  visibleCount: number;
   emojis: readonly string[];
   codicons: readonly string[];
   diagnostics: string[];

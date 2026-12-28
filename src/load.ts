@@ -233,6 +233,7 @@ function panelRow(task: ExpandedTask, defaults: StatusBarSettings["defaults"]): 
 function emptyPanelState(): PanelState {
   return {
     hasWorkspace: false,
+    unsavedTasks: false,
     workspaceName: "Workspace",
     defaultHide: false,
     defaultColor: "",
@@ -244,7 +245,6 @@ function emptyPanelState(): PanelState {
     selectIcon: DEFAULT_MENU_ICON,
     runningIndicator: true,
     runningHighlight: false,
-    visibleCount: 0,
     emojis: TASK_EMOJIS,
     codicons: TASK_CODICONS,
     diagnostics: [],
@@ -360,8 +360,12 @@ export async function buildSnapshot(): Promise<LoadSnapshot> {
       problem: problems.get(task.key),
     };
   });
+  const sources = new Set(expanded.map((task) => task.identity.sourceUri));
   const panel: PanelState = {
     hasWorkspace: true,
+    unsavedTasks: vscode.workspace.textDocuments.some(
+      (document) => document.isDirty && sources.has(document.uri.toString()),
+    ),
     workspaceName: vscode.workspace.name || "Workspace",
     defaultHide: settings.defaults.hide,
     defaultColor: settings.defaults.color,
@@ -373,7 +377,6 @@ export async function buildSnapshot(): Promise<LoadSnapshot> {
     selectIcon: settings.select.icon,
     runningIndicator: settings.running.indicator,
     runningHighlight: settings.running.highlight,
-    visibleCount: rows.filter((task) => !task.hide).length,
     emojis: TASK_EMOJIS,
     codicons: TASK_CODICONS,
     diagnostics,

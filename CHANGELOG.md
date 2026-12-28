@@ -2,6 +2,11 @@
 
 All notable changes to Launch Tasks are documented in this file.
 
+## Unreleased
+
+- See the current status bar in settings, including task limits, active file filters, and running labels.
+- Edit a task inline and expand **Appearance and limits** for workspace options.
+
 ## [0.2.0] - 2026-10-29
 
 - Renamed the extension from Status Bar Tasks (`status-bar-tasks`) to Launch Tasks (`launch-tasks`). The extension id is now `gvastethecreator.launch-tasks`, command ids use the `launchTasks.*` prefix, and the recent-tasks workspace state key changed, so recent references start empty.

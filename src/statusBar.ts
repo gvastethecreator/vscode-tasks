@@ -184,6 +184,21 @@ function visiblePinnedItems(settings: StatusBarSettings): BuiltItem[] {
     .slice(0, settings.limit);
 }
 
+// Read the slots VS Code received, including running labels and file filters.
+export function statusBarPreview() {
+  const buttons = allItems.length ? slots.flatMap(({ item, built }) => built ? [{
+    key: built.key,
+    text: item.text,
+    color: built.attrs.color?.value,
+    highlight: built.attrs.backgroundColor,
+  }] : []) : [];
+  return {
+    buttons,
+    menu: workspaceActive ? menu?.text : undefined,
+    available: allItems.filter(appliesToActiveFile).map((item) => item.key),
+  };
+}
+
 export function updateVisibility(): void {
   const settings = readSettings();
   if (allItems.length === 0) {
