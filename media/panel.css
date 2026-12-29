@@ -1,15 +1,14 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
-  --ink: var(--vscode-editor-foreground);
-  --wash: color-mix(in srgb, var(--ink) 7%, transparent);
-  --hover: color-mix(in srgb, var(--ink) 14%, transparent);
-  --accent: #ffc371;
+  --ink: var(--vscode-foreground);
+  --wash: var(--vscode-input-background);
+  --hover: var(--vscode-toolbar-hoverBackground);
+  --accent: var(--vscode-foreground);
   background: var(--vscode-editor-background);
   color: var(--ink);
   padding: 0;
 }
-body.vscode-light { --accent: #8c4900; }
 .page { width: min(100%, 754px); margin: auto; padding: 36px 26px; }
 header, .option, .footer, .footer-actions, .preview-bar, .status-item,
 .label-row, .color-row, .icon-trigger {
@@ -49,7 +48,7 @@ button, summary, .option, input:is([type=checkbox], [type=color]) { cursor: poin
 button:hover, summary:hover, .task:hover { background: var(--wash); }
 button:hover { color: var(--accent); }
 button:disabled, input:disabled { cursor: default; opacity: .55; }
-:focus-visible { outline: 2px solid var(--vscode-focusBorder); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--vscode-focusBorder, var(--vscode-foreground)); outline-offset: 2px; }
 input[type=checkbox] {
   display: grid;
   place-items: center;
@@ -98,7 +97,6 @@ summary { background: var(--wash); padding: 14px 16px; font-weight: 600; border-
   background: var(--vscode-editorWidget-background);
   color: var(--vscode-editorWidget-foreground);
   border-radius: 7px;
-  box-shadow: 0 12px 28px #0003;
 }
 .emoji-menu { position: fixed; width: min(310px, 90vw); }
 .icon-menu { position: absolute; bottom: calc(100% + 4px); width: 100%; }
