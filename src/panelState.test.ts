@@ -70,6 +70,10 @@ test("task messages are limited to rows in the current panel state", () => {
     color: "",
     editable: true,
   };
+  for (const type of ["moveLeft", "moveRight", "putOnBar"]) {
+    assert.deepEqual(parsePanelMessage({ type, key }), { type, key });
+    assert.equal(parsePanelMessage({ type, key, index: 1 }), undefined);
+  }
   const known = parsePanelMessage({ type: "openTaskSource", key });
   assert.ok(known);
   assert.equal(isPanelMessageForKnownTask(known, [row]), true);

@@ -4,6 +4,9 @@ All notable changes to Launch Tasks are documented in this file.
 
 ## Unreleased
 
+- Choose a task on the bar or in the menu to edit its label, emoji and color. Use the arrows to reorder buttons, or choose Put on bar to make room for another task. Select the menu button to change its icon and label. The slot controls set the limit from zero to ten.
+- Updated the extension icon to match the Color My Workspaces palette.
+
 - See the current status bar in settings, including task limits, active file filters, and running labels.
 - Edit a task inline and expand **Appearance and limits** for workspace options.
 

@@ -38,12 +38,8 @@ export async function updateStatusbarSetting(
     .update(key, value, settingsTarget());
 }
 
-export async function resetStatusbarSettings(): Promise<void> {
-  await changeSettings("tasks.statusbar", "Launch Tasks", SETTING_KEYS, "inherit", false);
-}
-
-export async function setDefaultStatusbarSettings(): Promise<void> {
-  await changeSettings("tasks.statusbar", "Launch Tasks", SETTING_KEYS, "defaults", false);
+export function changeStatusbarSettings(mode: "inherit" | "defaults") {
+  return changeSettings("tasks.statusbar", "Launch Tasks", SETTING_KEYS, mode, false);
 }
 
 function parseIdentity(key: string) {

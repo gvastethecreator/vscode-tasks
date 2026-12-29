@@ -12,6 +12,9 @@ export type PanelTaskRow = {
   color: string;
   editable: boolean;
   problem?: string;
+  fileGlob?: string;
+  icon?: string;
+  implicitHide?: boolean;
 };
 
 export type PanelState = {
@@ -50,6 +53,7 @@ export type PanelMessage =
   | { type: "setTaskLabel"; key: string; label: string }
   | { type: "setTaskEmoji"; key: string; emoji: string }
   | { type: "setTaskColor"; key: string; color: string }
+  | { type: "putOnBar" | "moveLeft" | "moveRight"; key: string }
   | { type: "openTaskSource"; key: string }
   | { type: "resetSettings" }
   | { type: "setDefaults" }
@@ -141,6 +145,9 @@ export function parsePanelMessage(value: unknown): PanelMessage | undefined {
       const color = colorValue(value.color);
       return key && color !== undefined ? { type: value.type, key, color } : undefined;
     }
+    case "moveLeft":
+    case "moveRight":
+    case "putOnBar":
     case "openTaskSource": {
       if (!hasExactKeys(value, "type", "key")) {
         return;

@@ -36,9 +36,9 @@ Keep every matched task in one menu and pin up to ten frequent tasks beside it.
 
 ## Use
 
-Open a folder with VS Code tasks and run **Launch Tasks: Open Launch Tasks Settings**. The first three eligible tasks appear on the bar by default. Uncheck one to make room for the next. All matched tasks stay in the task menu.
+Open a folder with VS Code tasks and run **Launch Tasks: Open Launch Tasks Settings**. The first three eligible tasks appear on the bar by default. Choose **Take off the bar** to make room for the next. All matched tasks stay in the task menu.
 
-Choose **Edit** to change a label, emoji, or color, or open the task definition. Expand **Appearance and limits** to change the number of buttons, customize the menu, or switch to **Menu only**.
+Choose a task on the bar or in the menu to edit its label, emoji and color. Use the arrows to reorder buttons, or choose **Put on bar** to make room for another task. Select the menu button to change its icon and label. The slot controls set the limit from zero to ten. Button order is local to this workspace.
 
 Task edits stay open for review and undo. Save the task file before changing workspace settings.
 

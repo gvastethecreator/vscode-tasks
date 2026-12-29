@@ -1,417 +1,315 @@
 (() => {
   const vscode = acquireVsCodeApi();
-  const byId = (id) => document.getElementById(id);
-  const statusLine = byId("statusLine");
-  const preview = byId("preview");
-  const diagnostics = byId("diagnostics");
-  const taskList = byId("taskList");
-  const emojiMenu = byId("emojiMenu");
-  const defaultHide = byId("defaultHide");
-  const compact = byId("compact");
-  const runningIndicator = byId("runningIndicator");
-  const runningHighlight = byId("runningHighlight");
-  const limit = byId("limit");
-  const pickIcon = byId("pickIcon");
-  const pickIconGlyph = byId("pickIconGlyph");
-  const pickIconId = byId("pickIconId");
-  const iconMenu = byId("iconMenu");
-  const showSelectLabel = byId("showSelectLabel");
-  const selectLabel = byId("selectLabel");
-  const selectColor = byId("selectColor");
-  const selectPicker = byId("selectPicker");
-  const defaultColor = byId("defaultColor");
-  const defaultPicker = byId("defaultPicker");
-  const resetSettings = byId("resetSettings");
-  const setDefaults = byId("setDefaults");
-  const supportLink = byId("supportLink");
-  let iconIds = new Set();
-  let emojiKey = "";
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => [...document.querySelectorAll(selector)];
+  const send = (type, data = {}) => vscode.postMessage({ type, ...data });
+  const colors = ["", "#ffb413", "#ff344f", "#883aff", "#f4f4f1", "#c2c1c7"];
+  const glyphs = new Map([...$("#glyphs").content.children].map(el => [el.dataset.id, el.firstElementChild]));
+  const menu = "menu";
+  let state;
+  let picked = vscode.getState()?.picked;
+  let choosing = false;
+  let focusAfterMove = false;
 
-  const send = (message) => vscode.postMessage(message);
-
-  function text(tag, value, className) {
-    const element = document.createElement(tag);
-    element.textContent = value;
-    if (className) element.className = className;
-    return element;
+  function el(tag, cls, value) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (value) node.textContent = value;
+    return node;
   }
 
-  function colorError(value) {
-    return value === "" || /^(?:#[\da-f]{3,4}|#[\da-f]{6}|#[\da-f]{8}|[a-z][\w-]*(?:\.[\w-]+)+)$/i.test(value)
-      ? ""
-      : "Use a theme color id or #hex color.";
+  function button(cls, label, key, value) {
+    const node = el("button", cls);
+    node.type = "button";
+    node.setAttribute("aria-label", label);
+    node.dataset[key] = value;
+    return node;
   }
 
-  function pickerValue(value) {
-    const hex = value.trim().replace(/^#/, "");
-    if (/^[\da-f]{3}$/i.test(hex)) {
-      return "#" + [...hex].map((digit) => digit + digit).join("");
-    }
-    if (/^[\da-f]{6}(?:[\da-f]{2})?$/i.test(hex)) {
-      return "#" + hex.slice(0, 6);
-    }
-    return "#888888";
-  }
-
-  function previewColor(value) {
-    if (value.startsWith("#")) return value;
-    return /^[a-z][\w-]*(?:\.[\w-]+)+$/i.test(value)
-      ? "var(--vscode-" + value.replaceAll(".", "-") + ")"
-      : "";
-  }
-
-  function input(fieldName, value, placeholder, maxLength, disabled) {
-    const element = document.createElement("input");
-    element.type = "text";
-    element.dataset.field = fieldName;
-    element.value = value;
-    element.placeholder = placeholder;
-    element.maxLength = maxLength;
-    element.spellcheck = false;
-    element.disabled = disabled;
-    return element;
-  }
-
-  function editIcon() {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 16 16");
-    svg.setAttribute("width", "14");
-    svg.setAttribute("height", "14");
-    svg.setAttribute("aria-hidden", "true");
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("fill", "currentColor");
-    path.setAttribute("d", "M13.23 1c.48 0 .94.2 1.28.55l.14.15c.33.36.48.83.43 1.3a1.74 1.74 0 0 1-.55 1.01L5.81 13.2a1.75 1.75 0 0 1-.73.43l-3.38.91a.75.75 0 0 1-.92-.93l.91-3.38c.08-.27.23-.52.44-.72L11.02 1.7A1.75 1.75 0 0 1 13.23 1zm-1.6 1.82L3.05 10.4l-.54 2.03 2.03-.55 8.57-8.57-1.48-1.49z");
-    svg.append(path);
+  function icon(id) {
+    const svg = (glyphs.get(id) ?? glyphs.get("tasklist")).cloneNode(true);
+    svg.classList.add("ico");
     return svg;
   }
 
-  function showEmojiMenu(button, key) {
-    emojiKey = key;
-    const rect = button.getBoundingClientRect();
-    emojiMenu.hidden = false;
-    emojiMenu.style.left = Math.max(8, Math.min(rect.left, innerWidth - emojiMenu.offsetWidth - 8)) + "px";
-    emojiMenu.style.top = Math.max(8, Math.min(rect.bottom + 4, innerHeight - emojiMenu.offsetHeight - 8)) + "px";
-    emojiMenu.querySelector("button")?.focus();
+  function color(value) {
+    if (/^#[\da-f]+$/i.test(value)) return value;
+    return value ? "var(--vscode-" + value.replaceAll(".", "-") + ")" : "";
   }
 
-  function renderTask(task) {
-    const disabled = !task.editable;
-    const description = task.title + " from " + task.source;
-    const article = document.createElement("article");
-    article.className = "task";
-    article.dataset.key = task.key;
-    article.title = task.title + " — " + task.source;
+  function pickerValue(value) {
+    if (/^#[\da-f]{3,4}$/i.test(value)) return "#" + [...value.slice(1, 4)].map(c => c + c).join("");
+    return /^#[\da-f]{6,8}$/i.test(value) ? value.slice(0, 7) : "#888888";
+  }
 
-    const showLabel = document.createElement("label");
-    showLabel.className = "option show";
-    const show = document.createElement("input");
-    show.type = "checkbox";
-    show.checked = !task.hide;
-    show.disabled = disabled;
-    show.setAttribute("aria-label", "Show " + description);
-    show.addEventListener("change", () => {
-      send({ type: "setTaskHide", key: task.key, hide: !show.checked });
-    });
-    showLabel.append(show, text("span", task.label || task.title));
-    const position = text("span", "", "position");
-    const controls = document.createElement("div");
-    controls.className = "controls";
-    const customize = text("button", "Edit", "customize");
-    customize.type = "button";
-    customize.setAttribute("aria-label", "Customize " + description);
-    customize.setAttribute("aria-expanded", "false");
-    customize.disabled = disabled;
-    controls.hidden = true;
-    customize.addEventListener("click", () => {
-      controls.hidden = !controls.hidden;
-      customize.setAttribute("aria-expanded", String(!controls.hidden));
-    });
-
-    const emoji = document.createElement("button");
-    emoji.type = "button";
-    emoji.className = "emoji-pick";
-    emoji.dataset.field = "emoji";
-    emoji.textContent = task.emoji || "·";
-    emoji.disabled = disabled;
-    emoji.setAttribute("aria-label", "Emoji for " + description);
-    emoji.setAttribute("aria-haspopup", "listbox");
-    emoji.addEventListener("click", (event) => {
-      event.stopPropagation();
-      if (!emoji.disabled) showEmojiMenu(emoji, task.key);
-    });
-
-    const label = input("label", task.label, task.title, 160, disabled);
-    label.setAttribute("aria-label", "Label for " + description);
-    label.addEventListener("change", () => {
-      send({ type: "setTaskLabel", key: task.key, label: label.value });
-    });
-
-    const picker = document.createElement("input");
-    picker.type = "color";
-    picker.dataset.field = "picker";
-    picker.value = pickerValue(task.color);
-    picker.disabled = disabled;
-    picker.setAttribute("aria-label", "Color for " + description);
-
-    const color = input("color", task.color, "Default", 80, disabled);
-    color.setAttribute("aria-label", "Color value for " + description);
+  function bindColor(input, picker, apply) {
     picker.addEventListener("change", () => {
-      color.value = picker.value;
-      send({ type: "setTaskColor", key: task.key, color: picker.value });
+      input.value = picker.value;
+      input.setCustomValidity("");
+      apply(input.value);
     });
-    color.addEventListener("change", () => {
-      const value = color.value.trim();
-      color.setCustomValidity(colorError(value));
-      if (color.reportValidity()) send({ type: "setTaskColor", key: task.key, color: value });
-    });
-
-    const edit = document.createElement("button");
-    edit.type = "button";
-    edit.className = "icon-btn";
-    edit.disabled = disabled;
-    edit.setAttribute("aria-label", "Edit " + description + " in tasks.json");
-    edit.append(editIcon());
-    edit.addEventListener("click", () => {
-      send({ type: "openTaskSource", key: task.key });
-    });
-
-    edit.title = "Open task definition";
-    controls.append(emoji, label, picker, color, edit);
-    article.append(showLabel, position, customize, controls);
-    if (task.problem) article.append(text("p", task.problem, "problem"));
-    return article;
-  }
-
-  function renderEmojiMenu(emojis) {
-    emojiMenu.replaceChildren();
-    const values = ["", ...emojis];
-    for (const value of values) {
-      const option = document.createElement("button");
-      option.type = "button";
-      option.className = "emoji-option";
-      option.dataset.emoji = value;
-      option.textContent = value || "·";
-      option.title = value || "None";
-      option.setAttribute("aria-label", value || "None");
-      emojiMenu.append(option);
-    }
-  }
-
-  function setIconMenuOpen(open) {
-    iconMenu.hidden = !open;
-    pickIcon.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-
-  function setIconPreview(id) {
-    const icon = iconIds.has(id) ? id : "run-all";
-    pickIconId.textContent = icon;
-    pickIconGlyph.replaceChildren();
-    const source = iconMenu.querySelector('[data-icon="' + icon + '"] svg');
-    if (source) pickIconGlyph.append(source.cloneNode(true));
-    for (const option of iconMenu.querySelectorAll(".icon-option")) {
-      option.setAttribute("aria-selected", option.dataset.icon === icon ? "true" : "false");
-    }
-  }
-
-  function previewItem(label, color, highlight) {
-    const button = text("span", "", "status-item");
-    const match = label.match(/^\$\(([a-z0-9-]+)(?:~spin)?\)\s*/);
-    if (match) {
-      const glyph = iconMenu.querySelector('[data-icon="' + match[1] + '"] svg');
-      if (glyph) button.append(glyph.cloneNode(true));
-      else button.append(text("span", match[1] === "sync" ? "↻" : "▷"));
-      label = label.slice(match[0].length);
-    }
-    button.append(label);
-    if (color) button.style.color = previewColor(color);
-    if (highlight) button.style.backgroundColor = previewColor(highlight);
-    return button;
-  }
-
-  function renderPreview(state) {
-    const { buttons, available, menu } = state.bar;
-    preview.replaceChildren();
-    for (const item of buttons) preview.append(previewItem(item.text, item.color, item.highlight));
-    if (menu) {
-      const more = previewItem(menu, state.selectColor);
-      more.classList.add("menu");
-      more.title = "Task menu";
-      preview.append(more);
-    }
-    preview.hidden = !menu && buttons.length === 0;
-    statusLine.textContent = !state.hasWorkspace ? "Open a folder to set up tasks."
-      : !state.tasks.length ? "Add tasks to .vscode/tasks.json to get started."
-      : state.compact ? "Menu only. Turn off Menu only to show individual tasks."
-      : state.limit === 0 ? "The task limit is zero. Raise it in Appearance and limits to show tasks."
-      : buttons.length + " of " + state.tasks.length + " tasks on the bar." +
-        (buttons.length === state.limit && buttons.length < state.tasks.length
-          ? " Uncheck a task to make room." : " Checked tasks appear in order.");
-    if (state.unsavedTasks) {
-      statusLine.textContent += " Review and save the task file before changing workspace settings.";
-    }
-    byId("slotCount").textContent = state.compact ? "Menu only" : state.limit + (state.limit === 1 ? " slot" : " slots");
-    const pinned = new Set(buttons.map((item) => item.key));
-    const matches = new Set(available);
-    for (const [index, row] of [...taskList.querySelectorAll(".task")].entries()) {
-      const task = state.tasks[index];
-      const onBar = pinned.has(task.key);
-      row.dataset.pinned = String(onBar);
-      row.querySelector(".position").textContent = onBar ? "On bar"
-        : task.problem ? "Check task"
-        : !matches.has(task.key) ? "File filter"
-        : task.hide || state.compact ? "Menu only"
-        : "Menu · limit reached";
-      row.querySelector(".show span").textContent = task.label || task.title;
-      row.querySelector(".show input").checked = !task.hide;
-      row.querySelector(".emoji-pick").textContent = task.emoji || "·";
-    }
-  }
-
-  function renderState(state) {
-    byId("workspace").textContent = state.hasWorkspace ? state.workspaceName : "";
-    for (const control of [defaultHide, compact, runningIndicator, runningHighlight,
-      showSelectLabel, defaultPicker, defaultColor, selectPicker, selectColor, setDefaults]) {
-      control.disabled = !state.hasWorkspace;
-    }
-    defaultHide.checked = state.defaultHide;
-    compact.checked = state.compact;
-    runningIndicator.checked = state.runningIndicator;
-    runningHighlight.checked = state.runningHighlight;
-    if (document.activeElement !== limit) limit.value = String(state.limit);
-    limit.disabled = state.compact || !state.hasWorkspace;
-    showSelectLabel.checked = state.selectShowLabel;
-    if (document.activeElement !== selectLabel) selectLabel.value = state.selectLabel;
-    selectLabel.disabled = !state.selectShowLabel || !state.hasWorkspace;
-    pickIcon.disabled = !state.hasWorkspace;
-    iconIds = new Set(state.codicons);
-    setIconPreview(state.selectIcon);
-    if (document.activeElement !== selectColor) selectColor.value = state.selectColor;
-    if (document.activeElement !== selectPicker) selectPicker.value = pickerValue(state.selectColor);
-    if (document.activeElement !== defaultColor) defaultColor.value = state.defaultColor;
-    if (document.activeElement !== defaultPicker) defaultPicker.value = pickerValue(state.defaultColor);
-    resetSettings.disabled = !state.hasWorkspace;
-
-    if (!emojiMenu.childElementCount) renderEmojiMenu(state.emojis);
-
-    diagnostics.replaceChildren();
-    for (const message of state.diagnostics) diagnostics.append(text("p", message, "diagnostic"));
-
-    const rows = taskList.querySelectorAll(".task");
-    if (!rows.length || rows.length !== state.tasks.length || state.tasks.some((task, i) =>
-        !task.editable || rows[i].dataset.key !== task.key ||
-        rows[i].querySelector(".problem")?.textContent !== task.problem)) {
-      taskList.replaceChildren();
-      if (state.tasks.length === 0) {
-        taskList.append(text("p", "No workspace tasks found.", "muted"));
+    input.addEventListener("input", () => input.setCustomValidity(""));
+    input.addEventListener("change", () => {
+      const value = input.value.trim();
+      if (!value || /^(?:#[\da-f]{3,4}|#[\da-f]{6}|#[\da-f]{8}|[a-z][\w-]*(?:\.[\w-]+)+)$/i.test(value)) {
+        apply(value);
       } else {
-        for (const task of state.tasks) taskList.append(renderTask(task));
+        input.setCustomValidity("Use a theme color ID or a hex color.");
+        input.reportValidity();
       }
-    }
-    for (const [index, row] of [...taskList.querySelectorAll(".task")].entries()) {
-      const task = state.tasks[index];
-      for (const field of ["label", "color", "picker"]) {
-        const control = row.querySelector('[data-field="' + field + '"]');
-        if (control !== document.activeElement) control.value = field === "picker" ? pickerValue(task.color) : task[field];
-      }
-    }
-    renderPreview(state);
+    });
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") input.blur();
+    });
   }
 
-  defaultHide.addEventListener("change", () => {
-    send({ type: "setDefaultHide", enabled: defaultHide.checked });
-  });
-  compact.addEventListener("change", () => {
-    send({ type: "setCompact", enabled: compact.checked });
-  });
-  runningIndicator.addEventListener("change", () => {
-    send({ type: "setRunningIndicator", enabled: runningIndicator.checked });
-  });
-  runningHighlight.addEventListener("change", () => {
-    send({ type: "setRunningHighlight", enabled: runningHighlight.checked });
-  });
-  limit.addEventListener("change", () => {
-    const value = Math.min(10, Math.max(0, Math.trunc(Number(limit.value) || 0)));
-    limit.value = String(value);
-    send({ type: "setLimit", limit: value });
-  });
-  pickIcon.addEventListener("click", (event) => {
-    event.stopPropagation();
-    if (!pickIcon.disabled) setIconMenuOpen(iconMenu.hidden);
-  });
-  iconMenu.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const target = event.target instanceof Element ? event.target.closest("[data-icon]") : null;
-    if (!target) return;
-    const icon = target.dataset.icon || "run-all";
-    setIconPreview(icon);
-    setIconMenuOpen(false);
-    send({ type: "setSelectIcon", icon });
-  });
-  showSelectLabel.addEventListener("change", () => {
-    send({ type: "setSelectShowLabel", enabled: showSelectLabel.checked });
-  });
-  selectLabel.addEventListener("change", () => {
-    send({ type: "setSelectLabel", label: selectLabel.value });
-  });
-  selectPicker.addEventListener("change", () => {
-    selectColor.value = selectPicker.value;
-    send({ type: "setSelectColor", color: selectPicker.value });
-  });
-  selectColor.addEventListener("change", () => {
-    const value = selectColor.value.trim();
-    selectColor.setCustomValidity(colorError(value));
-    if (selectColor.reportValidity()) send({ type: "setSelectColor", color: value });
-  });
-  defaultPicker.addEventListener("change", () => {
-    defaultColor.value = defaultPicker.value;
-    send({ type: "setDefaultColor", color: defaultPicker.value });
-  });
-  defaultColor.addEventListener("change", () => {
-    const value = defaultColor.value.trim();
-    defaultColor.setCustomValidity(colorError(value));
-    if (defaultColor.reportValidity()) send({ type: "setDefaultColor", color: value });
-  });
-  resetSettings.addEventListener("click", () => {
-    send({ type: "resetSettings" });
-  });
-  setDefaults.addEventListener("click", () => {
-    send({ type: "setDefaults" });
-  });
-  emojiMenu.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const target = event.target instanceof Element ? event.target.closest("[data-emoji]") : null;
-    if (!target || !emojiKey) return;
-    send({ type: "setTaskEmoji", key: emojiKey, emoji: target.dataset.emoji || "" });
-    emojiMenu.hidden = true;
-    emojiKey = "";
-  });
-  document.addEventListener("click", () => {
-    emojiMenu.hidden = true;
-    emojiKey = "";
-    setIconMenuOpen(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      emojiMenu.hidden = true;
-      emojiKey = "";
-      setIconMenuOpen(false);
+  function mark(node, active) {
+    node.setAttribute("aria-pressed", String(active));
+    return node;
+  }
+
+  function statusButton({ key, text, color: chosen, highlight }) {
+    const isMenu = key === menu;
+    const item = button("item", isMenu ? "Edit task menu" : "Edit " + text, "pick", key);
+    item.dataset.task = key;
+    item.style.setProperty("--chosen", color(chosen));
+    if (highlight === "statusBarItem.warningBackground") item.dataset.lit = "";
+    if (highlight === "statusBarItem.errorBackground") item.dataset.error = "";
+    for (const part of text.split(/(\$\([\w-]+(?:~spin)?\)|🟢)/g).filter(Boolean)) {
+      const id = /^\$\(([\w-]+)(~spin)?\)$/.exec(part);
+      if (id && glyphs.has(id[1])) {
+        const glyph = icon(id[1]);
+        if (id[2]) glyph.classList.add("spin");
+        item.append(glyph);
+      } else if (part === "🟢") item.append(el("i", "on"));
+      else if (part.trim()) item.append(el("span", "", part.trim()));
+    }
+    return mark(item, picked === key);
+  }
+
+  function canPin(task) {
+    return task.editable && !state.compact && state.bar.buttons.length < 10 &&
+      state.bar.available.includes(task.key);
+  }
+
+  function waitingTask(task) {
+    const row = el("div", "wait");
+    row.dataset.task = task.key;
+    const name = task.label || task.title;
+    const pick = button("inspect", "Edit " + name, "pick", task.key);
+    pick.disabled = !task.editable;
+    pick.textContent = name;
+    pick.title = task.title + " · " + task.source;
+    const note = task.problem || (!state.bar.available.includes(task.key)
+      ? task.fileGlob ? "Shows up with " + task.fileGlob + " open" : "Unavailable"
+      : state.compact ? "Menu only" : state.bar.buttons.length === 10 ? "All ten slots are in use"
+      : task.hide ? task.implicitHide ? "Hidden by default" : "Menu only" : "The bar is full");
+    const reason = el("small", "", note);
+    reason.title = note;
+    row.append(task.emoji || icon(task.icon), mark(pick, task.key === picked), reason);
+    if (canPin(task)) {
+      const up = button("up", "Put " + name + " on the bar", "up", task.key);
+      up.append(icon("down"), "Put on bar");
+      row.append(up);
+    }
+    return row;
+  }
+
+  function draw() {
+    const { buttons } = state.bar;
+    const pinned = new Set(buttons.map(b => b.key));
+    const waiting = state.tasks.filter(row => !pinned.has(row.key));
+    if (!picked || (picked !== menu && !state.tasks.some(row => row.key === picked && row.editable))) {
+      picked = buttons[0]?.key || waiting.find(task => task.editable)?.key || menu;
+      choosing = false;
+    }
+    const current = document.activeElement?.dataset;
+    const restore = focusAfterMove ? picked : current?.pick ?? current?.up;
+    focusAfterMove = false;
+    vscode.setState({ picked });
+    $("main").hidden = false;
+    $("h1").textContent = state.workspaceName;
+    $("#line").textContent = !state.hasWorkspace ? "Open a workspace to configure your task buttons."
+      : !state.tasks.length ? "Add a task to tasks.json to see it here."
+      : state.compact ? "Only the menu is on the bar. Every task is inside it."
+      : buttons.length + " of " + state.tasks.length + " tasks on the bar." +
+      (waiting.length === 1 ? " " + waiting[0].title + " waits in the menu." : waiting.length ? " The rest wait in the menu." : "");
+    const notes = [...state.diagnostics];
+    if (state.unsavedTasks) notes.push("Save the task file to keep your edits and refresh VS Code’s task definitions.");
+    $("#diagnostics").hidden = !notes.length;
+    $("#diagnostics").textContent = notes.join("\n");
+    for (const part of $$(".window, .edit, .switches, details")) part.hidden = !state.hasWorkspace;
+    if (!state.hasWorkspace) return;
+    $(".menu").replaceChildren(...waiting.map(waitingTask));
+    if (!waiting.length) $(".menu").append(el("p", "", state.tasks.length ? "Every task is on the bar." : "No tasks yet."));
+    const slots = buttons.map(statusButton);
+    if (!state.compact) {
+      while (slots.length < state.limit) slots.push(el("span", "socket"));
+    }
+    if (state.bar.menu) slots.push(statusButton({ key: menu, text: state.bar.menu, color: state.selectColor }));
+    $("#items").replaceChildren(...slots);
+    $(".slots").hidden = state.compact;
+    $("output").textContent = state.limit + (state.limit === 1 ? " slot" : " slots");
+    $("#less").disabled = state.limit === 0;
+    $("#more").disabled = state.limit === 10;
+
+    const isMenu = picked === menu;
+    const it = isMenu ? { label: state.selectLabel, icon: state.selectIcon, color: state.selectColor }
+      : state.tasks.find(row => row.key === picked);
+    const pos = buttons.findIndex(b => b.key === picked);
+    const label = $("#label");
+    if (document.activeElement !== label) label.value = it.label;
+    label.maxLength = isMenu ? 40 : 160;
+    label.setAttribute("aria-label", isMenu ? "Menu label" : "Task label");
+    const face = $("#face");
+    face.replaceChildren(it.emoji || icon(it.icon));
+    face.style.color = color(it.color);
+    face.setAttribute("aria-label", isMenu ? "Menu icon" : "Emoji");
+    face.setAttribute("aria-expanded", String(choosing));
+    $(".order").hidden = isMenu || pos < 0 || buttons.length < 2;
+    $("#before").disabled = pos <= 0;
+    $("#after").disabled = pos === buttons.length - 1;
+    $("#toggle").textContent = isMenu ? state.selectShowLabel ? "Hide the label" : "Show the label"
+      : pos < 0 ? "Put on bar" : "Take off the bar";
+    $("#toggle").hidden = !isMenu && pos < 0 && !canPin(it);
+    $("#source").hidden = isMenu;
+    $("#source").title = isMenu ? "" : it.title + " · " + it.source;
+    $("#details").hidden = isMenu || (!it.problem && !it.fileGlob && it.title === it.label);
+    $("#details").textContent = isMenu ? "" : [it.title, it.source, it.problem || it.fileGlob].filter(Boolean).join(" · ");
+    $(".faces").hidden = !choosing;
+    if (choosing) {
+      $(".faces").replaceChildren(...(isMenu ? state.codicons : ["", ...state.emojis]).map(value => {
+        const option = button("", value || "Use the task icon", isMenu ? "icon" : "emoji", value);
+        option.append(isMenu ? icon(value) : value || icon(it.icon));
+        return mark(option, value === (isMenu ? it.icon : it.emoji));
+      }));
+    }
+    for (const swatch of $$("[data-color]")) mark(swatch, swatch.dataset.color === it.color);
+    for (const [id, value] of [["custom", it.color], ["defaultColor", state.defaultColor]]) {
+      const input = $("#" + id);
+      if (document.activeElement !== input) {
+        input.value = value;
+        input.setCustomValidity("");
+        input.previousElementSibling.value = pickerValue(value);
+      }
+    }
+    for (const control of $$("[role=switch]")) {
+      const key = control.dataset.key;
+      control.setAttribute("aria-checked", String(state[key[0].toLowerCase() + key.slice(1)]));
+    }
+    if (restore) $$("[data-pick]").find(b => b.dataset.pick === restore)?.focus({ preventScroll: true });
+    if (current === $("#before").dataset && $("#before").disabled) $("#after").focus();
+    if (current === $("#after").dataset && $("#after").disabled) $("#before").focus();
+  }
+
+  function chooseColor(value) {
+    if (picked === menu) send("setSelectColor", { color: value });
+    else send("setTaskColor", { key: picked, color: value });
+  }
+
+  for (const value of colors) {
+    const swatch = button(value ? "" : "none", value || "Theme color", "color", value);
+    swatch.style.setProperty("--c", value);
+    swatch.append(value ? icon("check") : "Theme");
+    $(".swatches").append(swatch);
+  }
+  const fields = el("label");
+  const picker = el("input");
+  picker.type = "color";
+  picker.setAttribute("aria-label", "Pick a color");
+  const custom = el("input");
+  custom.id = "custom";
+  custom.maxLength = 80;
+  custom.spellcheck = false;
+  custom.placeholder = "#hex";
+  custom.setAttribute("aria-label", "Theme color ID or hex color");
+  fields.append(picker, custom);
+  $(".swatches").append(fields);
+  bindColor(custom, picker, chooseColor);
+  bindColor($("#defaultColor"), $("#defaultPicker"), value => send("setDefaultColor", { color: value }));
+
+  function putOnBar(key) {
+    picked = key;
+    choosing = false;
+    focusAfterMove = true;
+    send("putOnBar", { key });
+  }
+
+  document.addEventListener("click", event => {
+    const target = event.target.closest("button, a");
+    if (!target || !state) return;
+    const data = target.dataset;
+    if (data.pick) {
+      picked = data.pick;
+      choosing = false;
+      draw();
+    } else if (data.up) putOnBar(data.up);
+    else if ("color" in data) chooseColor(data.color);
+    else if ("emoji" in data || data.icon) {
+      choosing = false;
+      if (data.icon) send("setSelectIcon", { icon: data.icon });
+      else send("setTaskEmoji", { key: picked, emoji: data.emoji });
+      $(".faces").hidden = true;
+      $("#face").focus();
+    } else if (data.key) {
+      send("set" + data.key, { enabled: target.getAttribute("aria-checked") !== "true" });
+    } else switch (target.id) {
+      case "face":
+        choosing = !choosing;
+        draw();
+        if (choosing) ($('.faces [aria-pressed="true"]') || $(".faces button"))?.focus();
+        break;
+      case "toggle":
+        if (picked === menu) send("setSelectShowLabel", { enabled: !state.selectShowLabel });
+        else if (state.bar.buttons.some(b => b.key === picked)) send("setTaskHide", { key: picked, hide: true });
+        else putOnBar(picked);
+        break;
+      case "before": send("moveLeft", { key: picked }); break;
+      case "after": send("moveRight", { key: picked }); break;
+      case "less": send("setLimit", { limit: state.limit - 1 }); break;
+      case "more": send("setLimit", { limit: state.limit + 1 }); break;
+      case "source": send("openTaskSource", { key: picked }); break;
+      case "inherit": send("resetSettings"); break;
+      case "factory": send("setDefaults"); break;
+      case "supportLink": event.preventDefault(); send("openUrl", { url: target.href }); break;
     }
   });
-  supportLink.addEventListener("click", (event) => {
+
+  $("#label").addEventListener("change", event => {
+    const label = event.target.value;
+    if (picked === menu) send("setSelectLabel", { label });
+    else send("setTaskLabel", { key: picked, label });
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && choosing) {
+      choosing = false;
+      draw();
+      $("#face").focus();
+    }
+    if (event.key === "Enter" && event.target === $("#label")) event.target.blur();
+    if (!event.target.matches(".item") || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
-    send({ type: "openUrl", url: supportLink.getAttribute("href") });
+    const list = $$(".item");
+    const dir = event.key === "ArrowLeft" ? -1 : 1;
+    list[(list.indexOf(event.target) + dir + list.length) % list.length].focus();
   });
-  window.addEventListener("message", (event) => {
-    const state = event.data;
-    if (
-      state &&
-      state.type === "state" &&
-      Array.isArray(state.tasks) &&
-      Array.isArray(state.emojis) &&
-      Array.isArray(state.codicons)
-    ) {
-      renderState(state);
+
+  window.addEventListener("message", event => {
+    if (event.data?.type !== "state") return;
+    const before = new Map($$("[data-task]").map(node => [node.dataset.task, node.getBoundingClientRect()]));
+    state = event.data;
+    draw();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const node of $$("[data-task]")) {
+      const was = before.get(node.dataset.task);
+      if (!was) continue;
+      const now = node.getBoundingClientRect();
+      const x = was.left - now.left;
+      const y = was.top - now.top;
+      if (x || y) node.animate([{ transform: "translate(" + x + "px," + y + "px)" }, { transform: "none" }],
+        { duration: 260, easing: "cubic-bezier(.2,.74,.27,1)" });
     }
   });
-  send({ type: "ready" });
+  send("ready");
 })();

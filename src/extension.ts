@@ -1,9 +1,11 @@
 import * as vscode from "vscode";
+import { createHash } from "node:crypto";
 import {
   buildSnapshot,
   isTaskRunning,
   panelState,
   rememberSnapshot,
+  readSettings,
   runningTasks,
   type BuiltItem,
   type LoadSnapshot,
@@ -20,8 +22,7 @@ import {
 import { DEFAULT_MENU_LABEL } from "./overflowButton.ts";
 import {
   openTaskSource,
-  resetStatusbarSettings,
-  setDefaultStatusbarSettings,
+  changeStatusbarSettings,
   updateStatusbarSetting,
   updateTaskStatusbar,
 } from "./persist.ts";
@@ -42,9 +43,58 @@ import {
   SelectTaskCommand,
   showTaskMenu,
   syncStatusBar,
+  statusBarPreview,
 } from "./statusBar.ts";
 
 let items: BuiltItem[] = [];
+let workspaceState: vscode.Memento;
+const ORDER_KEY = "launchTasks.buttonOrder";
+
+function reference({ identity }: BuiltItem): string {
+  return createHash("sha256").update(identity.sourceUri + "\0" + identity.fingerprint).digest("hex");
+}
+
+async function resetButtons(mode: "inherit" | "defaults"): Promise<void> {
+  if (await changeStatusbarSettings(mode) === vscode.ConfigurationTarget.Workspace) {
+    await workspaceState.update(ORDER_KEY, undefined);
+  }
+}
+
+async function arrange(message: Extract<PanelMessage, { type: "putOnBar" | "moveLeft" | "moveRight" }>): Promise<void> {
+  const bar = statusBarPreview();
+  const target = items.find(item => item.key === message.key);
+  const settings = readSettings();
+  if (!target || settings.compact || !bar.available.includes(target.key)) {
+    throw new Error("This task is unavailable for the active file.");
+  }
+  const visible = bar.buttons.map(button => button.key);
+  const at = visible.indexOf(target.key);
+  const next = items.slice();
+  const from = next.indexOf(target);
+  if (message.type === "putOnBar") {
+    if (at >= 0) return;
+    if (visible.length >= 10) throw new Error("Take a button off the bar to free a slot first.");
+    // Reserve a slot before editing a task source. Never save an open document.
+    if (visible.length >= settings.limit) await updateStatusbarSetting("limit", visible.length + 1);
+    if (target.attrs.hide) await updateTaskStatusbar(message.key, { hide: false });
+    next.splice(from, 1);
+    const last = next.findIndex(item => item.key === visible.at(-1));
+    next.splice(last + 1, 0, target);
+  } else {
+    const neighbor = visible[at + (message.type === "moveLeft" ? -1 : 1)];
+    const to = next.findIndex(item => item.key === neighbor);
+    if (at < 0 || to < 0) return;
+    next[from] = next[to];
+    next[to] = target;
+  }
+  await workspaceState.update(ORDER_KEY, next.map(reference));
+  if (items.includes(target)) {
+    items = next;
+    syncStatusBar(items, true);
+    postPanelState(panelState());
+  }
+}
+
 let refreshTimer: ReturnType<typeof setTimeout> | undefined;
 let coordinator: RefreshCoordinator<LoadSnapshot> | undefined;
 let panelMessageQueue: Promise<void> = Promise.resolve();
@@ -56,7 +106,11 @@ function asTask(value: unknown): vscode.Task | undefined {
 }
 
 function applySnapshot(snapshot: LoadSnapshot): void {
-  items = snapshot.items;
+  const ranks = new Map(workspaceState.get<string[]>(ORDER_KEY, []).map((id, i) => [id, i]));
+  items = ranks.size ? snapshot.items
+    .map(item => ({ item, rank: ranks.get(reference(item)) ?? ranks.size }))
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ item }) => item) : snapshot.items;
   rememberSnapshot(snapshot);
   syncStatusBar(items, snapshot.panel.hasWorkspace);
   postPanelState(snapshot.panel);
@@ -113,6 +167,11 @@ async function handlePanelMessage(message: PanelMessage): Promise<void> {
       case "setRunningHighlight":
         await updateStatusbarSetting("running.highlight", message.enabled);
         break;
+      case "putOnBar":
+      case "moveLeft":
+      case "moveRight":
+        await arrange(message);
+        break;
       case "setTaskHide":
         await updateTaskStatusbar(message.key, { hide: message.hide });
         break;
@@ -136,10 +195,10 @@ async function handlePanelMessage(message: PanelMessage): Promise<void> {
         await openTaskSource(message.key);
         return;
       case "resetSettings":
-        await resetStatusbarSettings();
+        await resetButtons("inherit");
         break;
       case "setDefaults":
-        await setDefaultStatusbarSettings();
+        await resetButtons("defaults");
         break;
       case "openUrl":
         if (message.url === SUPPORT_URL) {
@@ -187,6 +246,7 @@ function isTaskSource(document: vscode.TextDocument): boolean {
 }
 
 export function activate(context: vscode.ExtensionContext): void {
+  workspaceState = context.workspaceState;
   const recentTasks = new RecentTasks(context.workspaceState);
   coordinator = new RefreshCoordinator(buildSnapshot, applySnapshot, reportRefreshFailure);
   const taskWatcher = vscode.workspace.createFileSystemWatcher("**/.vscode/tasks.json");
@@ -226,11 +286,11 @@ export function activate(context: vscode.ExtensionContext): void {
       openSettingsPanel(context, panelState, receivePanelMessage);
     }),
     vscode.commands.registerCommand("launchTasks.resetSettings", async () => {
-      await resetStatusbarSettings();
+      await resetButtons("inherit");
       requestRefresh(0);
     }),
     vscode.commands.registerCommand("launchTasks.setDefaults", async () => {
-      await setDefaultStatusbarSettings();
+      await resetButtons("defaults");
       requestRefresh(0);
     }),
     watchTaskTerminals(),

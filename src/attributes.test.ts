@@ -117,6 +117,11 @@ test("label falls back through public task fields and icon stays in statusbar me
   );
   assert.equal(attrs.label, "compile");
   assert.equal(formatStatusBarText(attrs), "$(tools) compile");
+  const marked = resolveAttrs(
+    { type: "shell", options: { statusbar: { icon: { id: "tools" }, label: "🚀 compile" } } },
+    undefined, shown, false,
+  );
+  assert.equal(formatStatusBarText(marked), "🚀 compile");
 });
 
 test("runKindOf and runningStatusLabel split one-shot and background tasks", () => {

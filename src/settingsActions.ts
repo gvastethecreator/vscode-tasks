@@ -11,7 +11,7 @@ export async function changeSettings(
   keys: readonly string[],
   mode: "defaults" | "inherit",
   supportsFolder: boolean,
-): Promise<boolean> {
+): Promise<vscode.ConfigurationTarget | undefined> {
   const scopes: SettingsScope[] = [{ label: "User", description: "This VS Code profile", target: vscode.ConfigurationTarget.Global }];
   const workspace = vscode.workspace.workspaceFile?.toString();
   const folders = vscode.workspace.workspaceFolders ?? [];
@@ -23,18 +23,18 @@ export async function changeSettings(
   }
   const action = mode === "defaults" ? "Apply Factory Defaults" : "Reset to Inherited Settings";
   const scope = await vscode.window.showQuickPick(scopes, { title: `${title}: ${action}`, placeHolder: "Choose the one scope to change" });
-  if (!scope) return false;
+  if (!scope) return;
   const confirmation = await vscode.window.showWarningMessage(
     `${action} in ${scope.label}? ${mode === "inherit" ? "Remove explicit values so settings inherit from other scopes." : "Write the extension's factory values."} Language overrides and other scopes stay unchanged.`,
     { modal: true }, action,
   );
-  if (confirmation !== action) return false;
+  if (confirmation !== action) return;
   if (scope.target !== vscode.ConfigurationTarget.Global && (
     workspace !== vscode.workspace.workspaceFile?.toString() ||
     folders.map((folder) => folder.uri.toString()).join("\n") !== (vscode.workspace.workspaceFolders ?? []).map((folder) => folder.uri.toString()).join("\n")
   )) {
     void vscode.window.showWarningMessage("The workspace changed. Choose a scope again.");
-    return false;
+    return;
   }
   const configuration = vscode.workspace.getConfiguration(namespace, scope.uri);
   // No languageId scope: never touch [language] overrides.
@@ -49,9 +49,9 @@ export async function changeSettings(
       await configuration.update(key, value, scope.target, false);
       completed++;
     }
-    return true;
+    return scope.target;
   } catch {
     void vscode.window.showErrorMessage(`${title}: ${completed} of ${values.length} settings changed in ${scope.label}. Review that scope before retrying.`);
-    return false;
+    return;
   }
 }

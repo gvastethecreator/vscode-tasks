@@ -127,7 +127,7 @@ export function resolveAttrs(
   const runningIcon = running ? iconId(statusbar?.running?.icon) : undefined;
   const icon = running
     ? runningIcon ?? (kind === "once" ? "sync~spin" : configuredIcon ?? "broadcast")
-    : configuredIcon;
+    : splitLabelEmoji(label).emoji ? undefined : configuredIcon;
 
   const detail =
     (typeof detailFromBar === "string" && detailFromBar) ||
