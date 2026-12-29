@@ -5,6 +5,8 @@
 
 **Run workspace tasks from one small Status Bar menu.**
 
+[Try the interactive demo](https://launch-tasks.gvaste.dev/)
+
 <p align="center">
   <a href="https://github.com/gvastethecreator/vscode-tasks/releases"><img alt="Release" src="https://shieldcn.dev/github/gvastethecreator/vscode-tasks/release.png?size=xs&color=111111" /></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=gvastethecreator.launch-tasks"><img alt="VS Code Marketplace" src="https://shieldcn.dev/badge/vscode-marketplace-abcde3.png?size=xs&logo=ri%3ATbBrandVscode&color=111111" /></a>

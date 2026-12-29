@@ -2,9 +2,9 @@
   "name": "launch-tasks",
   "displayName": "Launch Tasks",
   "description": "Show VS Code workspace tasks as status bar buttons.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.31.0",
   "publisher": "gvastethecreator",
   "author": {
     "name": "gvastethecreator"
@@ -23,7 +23,7 @@
   "bugs": {
     "url": "https://github.com/gvastethecreator/vscode-tasks/issues"
   },
-  "homepage": "https://github.com/gvastethecreator/vscode-tasks#readme",
+  "homepage": "https://launch-tasks.gvaste.dev/",
   "keywords": [
     "task",
     "tasks",
@@ -221,15 +221,15 @@
     "quality": "pnpm run test:unit && pnpm run compile && pnpm run test:performance && pnpm run check:media"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@types/vscode": "1.134.0",
     "@types/yauzl": "3.4.0",
-    "@vscode/test-electron": "3.1.0",
-    "@vscode/vsce": "^4.1.0",
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
-    "ovsx": "1.3.0",
-    "sharp": "^0.35.5",
-    "typescript": "^7.0.2",
+    "ovsx": "1.5.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
     "yauzl": "3.4.0"
   },
   "dependencies": {
